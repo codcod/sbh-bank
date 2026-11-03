@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs Maven + JDK 21 in a throwaway container.
+set -e
+TTY=""
+[ -t 1 ] && TTY="-it"
+exec docker run --rm $TTY \
+  -v "$PWD":/app \
+  -v bank-m2:/root/.m2 \
+  -w /app \
+  maven:3.9-eclipse-temurin-21 \
+  mvn "$@"
