@@ -15,5 +15,21 @@ services:
       timeout: 3s
       retries: 10
 
+  app:
+    image: maven:3.9-eclipse-temurin-21
+    working_dir: /app
+    command: mvn -q spring-boot:run
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - .:/app
+      - bank-m2:/root/.m2
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:
+  bank-m2:
+    name: bank-m2
+    external: true

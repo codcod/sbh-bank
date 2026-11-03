@@ -17,10 +17,33 @@ docker compose down                      # Stop Postgres. The data stays.
 docker compose down -v                   # Stop Postgres and remove the volumes.
 ```
 
+## Commands (lesson 1)
+
+```bash
+docker compose up app                    # Start db and app. The app waits for a healthy db.
+APP_PORT=8081 docker compose up app      # Start the app on a different host port.
+docker compose run --rm --service-ports -e DEBUG=true app   # Also show the conditions report.
+./mvn dependency:tree -Dscope=compile    # Show the dependencies of the starters.
+./mvn help:effective-pom                 # Show the full POM after the merge. The output is long.
+```
+
+## Annotations
+
+| Annotation | Lesson | Function |
+| --- | --- | --- |
+| `@SpringBootApplication` | 1 | `@SpringBootConfiguration`, `@ComponentScan` (this package and its subpackages) and `@EnableAutoConfiguration` |
+| `@RestController` | 1 | A `@Controller`.  The return values of its methods become the response body |
+| `@GetMapping` | 1 | Connects an HTTP GET path to a method |
+| `@Value("${...}")` | 1 | Injects the value of one property |
+| `@SpringBootTest` | 1 | Starts the full application context in a test |
+| `@ConditionalOnClass` | 1 | The auto-configuration applies only if a class is on the classpath |
+| `@ConditionalOnMissingBean` | 1 | The auto-configuration does not apply if you define the bean |
+
 ## Ports
 
 | Service | From your computer | From a different container |
-|---|---|---|
+| --- | --- | --- |
 | Postgres | `localhost:${DB_PORT:-5432}` | `db:5432` |
+| Application | `localhost:${APP_PORT:-8080}` | `app:8080` |
 
 The database name, the user and the password are all `bank`.

@@ -1,6 +1,6 @@
 # Lesson 0: Docker development setup
 
-⏱ ~15 min · tag `lesson-00` · next: Lesson 1, Hello Boot
+⏱ ~15 min · tag `lesson-00` · next: [Lesson 1, Hello Boot](lesson-01.md)
 
 ## Why this lesson
 
@@ -11,7 +11,7 @@ removes all of them.
 ## What you will build
 
 | File | Function |
-|---|---|
+| --- | --- |
 | `mvn` | A script that runs Maven and JDK 21 in a temporary container |
 | `compose.yaml` | Postgres 18 as the `db` service, with a healthcheck and a persistent volume |
 
