@@ -1,0 +1,8 @@
+# Local development: debug logs for our code, a high transfer limit.
+logging:
+  level:
+    com.example.bank: debug
+
+bank:
+  transfer:
+    max-amount: 1000000

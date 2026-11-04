@@ -1,0 +1,9 @@
+# Production: JSON logs for a log collector, no banner.
+spring:
+  main:
+    banner-mode: off
+
+logging:
+  structured:
+    format:
+      console: ecs

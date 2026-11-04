@@ -1,6 +1,6 @@
 # Lesson 1: Hello Boot
 
-⏱ ~30 min · tag `lesson-01` · next: Lesson 2, Configuration
+⏱ ~30 min · tag `lesson-01` · next: [Lesson 2, Configuration](lesson-02.md)
 
 ## Why this lesson
 

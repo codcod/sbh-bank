@@ -1,0 +1,9 @@
+# Defaults for all profiles. application-<profile>.yml files override them.
+spring:
+  application:
+    name: bank
+
+bank:
+  transfer:
+    max-amount: 10000
+  supported-currencies: [EUR, USD]

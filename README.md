@@ -34,7 +34,7 @@ We publish the lessons one at a time.  The lessons with a link are available.
 |---|---|---|
 | 0 | [Docker development setup](docs/lesson-00.md) | Maven and the JDK in a temporary container, a dependency cache volume, Postgres with Compose |
 | 1 | [Hello Boot](docs/lesson-01.md) | Starters, `@SpringBootApplication`, auto-configuration and the conditions report |
-| 2 | Configuration | `application.yml`, profiles, `@ConfigurationProperties`, environment overrides |
+| 2 | [Configuration](docs/lesson-02.md) | `application.yml`, profiles, `@ConfigurationProperties`, environment overrides |
 | 3 | Domain core | `Money` and `Account`, invariants, plain unit tests without Spring |
 | 4 | Ports and use cases | Inbound and outbound ports, application services, the correct location of `@Transactional` |
 | 5 | Web adapter | `@RestController`, request and response DTOs, `@WebMvcTest` |

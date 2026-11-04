@@ -27,6 +27,21 @@ docker compose run --rm --service-ports -e DEBUG=true app   # Also show the cond
 ./mvn help:effective-pom                 # Show the full POM after the merge. The output is long.
 ```
 
+## Commands (lesson 2)
+
+```bash
+curl localhost:8080/config               # Show the bound bank.* properties.
+docker compose run --rm --service-ports -e SPRING_PROFILES_ACTIVE=prod app          # Use a different profile.
+docker compose run --rm --service-ports -e BANK_TRANSFER_MAX_AMOUNT=500 app         # Override with an environment variable.
+docker compose run --rm --service-ports app \
+  mvn -q spring-boot:run -Dspring-boot.run.arguments=--bank.transfer.max-amount=7   # Override with an argument.
+```
+
+The sequence of the sources, with the weakest source first: `application.yml`,
+`application-{profile}.yml`, environment variables, command line.  The
+environment variable for `bank.transfer.max-amount` is
+`BANK_TRANSFER_MAX_AMOUNT`.
+
 ## Annotations
 
 | Annotation | Lesson | Function |
@@ -38,6 +53,10 @@ docker compose run --rm --service-ports -e DEBUG=true app   # Also show the cond
 | `@SpringBootTest` | 1 | Starts the full application context in a test |
 | `@ConditionalOnClass` | 1 | The auto-configuration applies only if a class is on the classpath |
 | `@ConditionalOnMissingBean` | 1 | The auto-configuration does not apply if you define the bean |
+| `@ConfigurationProperties("prefix")` | 2 | Binds all keys under a prefix to one typed object, in this course a record |
+| `@ConfigurationPropertiesScan` | 2 | Registers each `@ConfigurationProperties` class in the package tree as a bean |
+| `@DefaultValue` | 2 | Gives the value of a record component if no source sets the key |
+| `@ActiveProfiles("dev")` | 2 | Activates profiles in a test |
 
 ## Ports
 
