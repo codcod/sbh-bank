@@ -42,6 +42,14 @@ The sequence of the sources, with the weakest source first: `application.yml`,
 environment variable for `bank.transfer.max-amount` is
 `BANK_TRANSFER_MAX_AMOUNT`.
 
+## Commands (lesson 3)
+
+```bash
+./mvn test -Dtest=MoneyTransferTest      # Run one test class.
+./mvn test -Dtest='MoneyTest#arithmetic' # Run one test method.
+./mvn test -Dtest='*Test'                # Run only the plain unit tests. The Spring tests end in *Tests.
+```
+
 ## Annotations
 
 | Annotation | Lesson | Function |
