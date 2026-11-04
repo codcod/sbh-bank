@@ -254,8 +254,6 @@ Use the list if you want to see all property classes in one location.
 </details>
 
 <details>
-
-<details>
 <summary>Can all profiles be in one YAML file?</summary>
 
 Yes.  Separate the documents in `application.yml` with `---`.  Start each
