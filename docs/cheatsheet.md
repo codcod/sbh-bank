@@ -50,6 +50,14 @@ environment variable for `bank.transfer.max-amount` is
 ./mvn test -Dtest='*Test'                # Run only the plain unit tests. The Spring tests end in *Tests.
 ```
 
+## Commands (lesson 4)
+
+```bash
+./mvn test -Dtest='*ServiceTest'         # Run only the service tests. They use plain JUnit and fakes.
+./mvn -q spring-boot:run -Dspring-boot.run.arguments="--debug --spring.main.web-application-type=none" | grep -ci transaction
+                                         # The result is 0. No transaction auto-configuration exists before lesson 7a.
+```
+
 ## Annotations
 
 | Annotation | Lesson | Function |
@@ -65,6 +73,9 @@ environment variable for `bank.transfer.max-amount` is
 | `@ConfigurationPropertiesScan` | 2 | Registers each `@ConfigurationProperties` class in the package tree as a bean |
 | `@DefaultValue` | 2 | Gives the value of a record component if no source sets the key |
 | `@ActiveProfiles("dev")` | 2 | Activates profiles in a test |
+| `@Bean` | 4 | A method in a configuration class that returns a bean, in this course the `Clock` |
+| `@Service`, `@Component` | 4 | Marks a class as a bean for the component scan.  `@Service` is a `@Component` with a more specific name |
+| `@Transactional` | 4 | Runs the method in one transaction.  Put it on the service method, which is the boundary of the use case |
 
 ## Ports
 

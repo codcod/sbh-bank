@@ -1,0 +1,54 @@
+package com.example.bank.application.service;
+
+import java.time.Clock;
+import java.time.Instant;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.example.bank.application.AccountNotFoundException;
+import com.example.bank.application.port.in.TransferMoneyUseCase;
+import com.example.bank.application.port.out.LoadAccountPort;
+import com.example.bank.application.port.out.SaveAccountPort;
+import com.example.bank.config.BankProperties;
+import com.example.bank.domain.Account;
+import com.example.bank.domain.AccountId;
+import com.example.bank.domain.Money;
+import com.example.bank.domain.MoneyTransfer;
+
+@Service
+class TransferMoneyService implements TransferMoneyUseCase {
+
+    private final LoadAccountPort loadAccountPort;
+    private final SaveAccountPort saveAccountPort;
+    private final BankProperties bankProperties;
+    private final Clock clock;
+
+    TransferMoneyService(LoadAccountPort loadAccountPort, SaveAccountPort saveAccountPort,
+                         BankProperties bankProperties, Clock clock) {
+        this.loadAccountPort = loadAccountPort;
+        this.saveAccountPort = saveAccountPort;
+        this.bankProperties = bankProperties;
+        this.clock = clock;
+    }
+
+    // One transaction for both saves: with a real database, both accounts change or neither does.
+    // The in-memory adapter has no transactions. @Transactional starts to work in lesson 7a.
+    @Override
+    @Transactional
+    public void transfer(Command command) {
+        Account from = load(command.from());
+        Account to = load(command.to());
+        // Configuration becomes a plain domain value. The domain never sees BankProperties.
+        Money limit = new Money(bankProperties.transfer().maxAmount(), command.amount().currency());
+
+        MoneyTransfer.transfer(from, to, command.amount(), limit, Instant.now(clock));
+
+        saveAccountPort.save(from);
+        saveAccountPort.save(to);
+    }
+
+    private Account load(AccountId id) {
+        return loadAccountPort.load(id).orElseThrow(() -> new AccountNotFoundException(id));
+    }
+}
