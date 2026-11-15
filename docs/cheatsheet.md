@@ -30,7 +30,7 @@ docker compose run --rm --service-ports -e DEBUG=true app   # Also show the cond
 ## Commands (lesson 2)
 
 ```bash
-curl localhost:8080/config               # Show the bound bank.* properties.
+curl localhost:8080/config               # Show the bound bank.* properties. Lessons 2 to 4 only.
 docker compose run --rm --service-ports -e SPRING_PROFILES_ACTIVE=prod app          # Use a different profile.
 docker compose run --rm --service-ports -e BANK_TRANSFER_MAX_AMOUNT=500 app         # Override with an environment variable.
 docker compose run --rm --service-ports app \
@@ -58,6 +58,19 @@ environment variable for `bank.transfer.max-amount` is
                                          # The result is 0. No transaction auto-configuration exists before lesson 7a.
 ```
 
+## Commands (lesson 5)
+
+```bash
+./mvn test -Dtest='*ControllerTests'     # Run only the web slice tests.
+J='Content-Type: application/json'
+curl -si -X POST localhost:8080/accounts -H "$J" -d '{"owner":"alice","currency":"EUR"}'          # The result is 201 and Location.
+curl -s  -X POST localhost:8080/accounts/<id>/deposits -H "$J" -d '{"amount":100,"currency":"EUR"}'
+curl -s  -X POST localhost:8080/accounts/<id>/withdrawals -H "$J" -d '{"amount":30,"currency":"EUR"}'
+curl -s  -X POST localhost:8080/transfers -H "$J" -w '%{http_code}\n' \
+  -d '{"from":"<id>","to":"<id>","amount":40,"currency":"EUR"}'                                   # The result is 204.
+curl -s  localhost:8080/accounts/<id>
+```
+
 ## Annotations
 
 | Annotation | Lesson | Function |
@@ -76,6 +89,13 @@ environment variable for `bank.transfer.max-amount` is
 | `@Bean` | 4 | A method in a configuration class that returns a bean, in this course the `Clock` |
 | `@Service`, `@Component` | 4 | Marks a class as a bean for the component scan.  `@Service` is a `@Component` with a more specific name |
 | `@Transactional` | 4 | Runs the method in one transaction.  Put it on the service method, which is the boundary of the use case |
+| `@RequestMapping("/path")` | 5 | A common path prefix for all methods of a controller |
+| `@PostMapping` | 5 | Connects an HTTP POST path to a method |
+| `@PathVariable` | 5 | Binds a part of the path to a parameter.  Spring converts it to the type of the parameter (`UUID`) |
+| `@RequestBody` | 5 | Jackson reads the JSON body into the parameter, in this course a record |
+| `@ResponseStatus(NO_CONTENT)` | 5 | The status if the method returns without an exception |
+| `@WebMvcTest(Controller.class)` | 5 | A slice test: only the web layer for that controller |
+| `@MockitoBean` | 5 | Puts a Mockito mock in the test context.  It replaces the old `@MockBean` of Spring Boot |
 
 ## Ports
 
