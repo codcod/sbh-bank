@@ -217,10 +217,15 @@ logic.
 - **By default, only unchecked exceptions cause a rollback.**  A checked
   exception commits the transaction.  The domain exceptions are unchecked.
   So, this is not a problem here.
-- **The in-memory adapter stores live references.**  A loaded `Account`
-  changes in the store, also without `save()`.  The adapter has no locks.
-  A real database does not work like this.  For this reason, the fake records
-  each save.
+- **The in-memory adapter and the fake store the real `Account` objects.**
+  `load()` returns the object in the map, not a copy.  Thus, a change to
+  a loaded account is visible in the store immediately, also without
+  `save()`.  A database returns a new object.  There, a change without
+  `save()` is lost.  Thus, the balance in the fake cannot show if the
+  service called `save()`.  For this reason, the fake records each call to
+  `save()` in the list `saved`, and the tests examine this list.
+- **The in-memory adapter has no locks.**  Two concurrent requests can
+  change the same `Account` object.  Lesson 7a adds optimistic locks.
 - **`GetAccountQuery` returns the domain `Account`.**  The caller can call the
   methods that change it.  In lesson 5, the controller converts it to
   a response DTO immediately.
