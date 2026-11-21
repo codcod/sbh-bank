@@ -4,6 +4,10 @@ import java.math.BigDecimal;
 import java.util.Currency;
 import java.util.UUID;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,7 +22,8 @@ import com.example.bank.domain.Money;
 @RestController
 class TransferController {
 
-    record TransferRequest(UUID from, UUID to, BigDecimal amount, Currency currency) {
+    record TransferRequest(@NotNull UUID from, @NotNull UUID to, @NotNull @Positive BigDecimal amount,
+                           @NotNull Currency currency) {
     }
 
     private final TransferMoneyUseCase transferMoney;
@@ -29,7 +34,7 @@ class TransferController {
 
     @PostMapping("/transfers")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void transfer(@RequestBody TransferRequest request) {
+    void transfer(@Valid @RequestBody TransferRequest request) {
         transferMoney.transfer(new TransferMoneyUseCase.Command(
                 new AccountId(request.from()),
                 new AccountId(request.to()),

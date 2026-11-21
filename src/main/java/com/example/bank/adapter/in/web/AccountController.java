@@ -5,6 +5,11 @@ import java.net.URI;
 import java.util.Currency;
 import java.util.UUID;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -27,10 +32,10 @@ import com.example.bank.domain.Money;
 class AccountController {
 
     // The owner is a plain field until lesson 10. Then it comes from the JWT.
-    record OpenAccountRequest(String owner, Currency currency) {
+    record OpenAccountRequest(@NotBlank String owner, @NotNull Currency currency) {
     }
 
-    record MoneyRequest(BigDecimal amount, Currency currency) {
+    record MoneyRequest(@NotNull @Positive BigDecimal amount, @NotNull Currency currency) {
         Money toMoney() {
             return new Money(amount, currency);
         }
@@ -51,7 +56,7 @@ class AccountController {
 
     // 201 Created, with a Location header that points to the new resource.
     @PostMapping
-    ResponseEntity<AccountResponse> open(@RequestBody OpenAccountRequest request) {
+    ResponseEntity<AccountResponse> open(@Valid @RequestBody OpenAccountRequest request) {
         AccountId id = openAccount.open(new OpenAccountUseCase.Command(request.owner(), request.currency()));
         return ResponseEntity.created(URI.create("/accounts/" + id)).body(AccountResponse.from(getAccount.getAccount(id)));
     }
@@ -62,14 +67,14 @@ class AccountController {
     }
 
     @PostMapping("/{id}/deposits")
-    AccountResponse deposit(@PathVariable UUID id, @RequestBody MoneyRequest request) {
+    AccountResponse deposit(@PathVariable UUID id, @Valid @RequestBody MoneyRequest request) {
         AccountId accountId = new AccountId(id);
         deposit.deposit(new DepositUseCase.Command(accountId, request.toMoney()));
         return AccountResponse.from(getAccount.getAccount(accountId));
     }
 
     @PostMapping("/{id}/withdrawals")
-    AccountResponse withdraw(@PathVariable UUID id, @RequestBody MoneyRequest request) {
+    AccountResponse withdraw(@PathVariable UUID id, @Valid @RequestBody MoneyRequest request) {
         AccountId accountId = new AccountId(id);
         withdraw.withdraw(new WithdrawUseCase.Command(accountId, request.toMoney()));
         return AccountResponse.from(getAccount.getAccount(accountId));

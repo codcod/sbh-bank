@@ -71,6 +71,16 @@ curl -s  -X POST localhost:8080/transfers -H "$J" -w '%{http_code}\n' \
 curl -s  localhost:8080/accounts/<id>
 ```
 
+## Commands (lesson 6)
+
+```bash
+./mvn test -Dtest=ApiErrorTests          # Run only the tests for the error responses.
+./mvn test -Dtest=BankPropertiesValidationTest
+curl -s -w '\n%{http_code} %{content_type}\n' -X POST localhost:8080/accounts -H "$J" -d '{}'   # The result is 400 application/problem+json.
+curl -s localhost:8080/accounts/00000000-0000-0000-0000-000000000000                             # The result is a 404 problem.
+./mvn -q spring-boot:run -Dspring-boot.run.arguments="--bank.transfer.max-amount=-1"             # The result is APPLICATION FAILED TO START.
+```
+
 ## Annotations
 
 | Annotation | Lesson | Function |
@@ -96,6 +106,11 @@ curl -s  localhost:8080/accounts/<id>
 | `@ResponseStatus(NO_CONTENT)` | 5 | The status if the method returns without an exception |
 | `@WebMvcTest(Controller.class)` | 5 | A slice test: only the web layer for that controller |
 | `@MockitoBean` | 5 | Puts a Mockito mock in the test context.  It replaces the old `@MockBean` of Spring Boot |
+| `@Valid` | 6 | Starts Bean Validation for a `@RequestBody` parameter.  On a field, it also validates the object in the field |
+| `@NotNull`, `@NotBlank`, `@NotEmpty`, `@Positive`, `@Size` | 6 | Frequent constraints (`jakarta.validation.constraints`) |
+| `@Validated` | 6 | On a `@ConfigurationProperties` class: validates the configuration at the start |
+| `@RestControllerAdvice` | 6 | Exception handlers for all controllers.  The return value becomes the response body |
+| `@ExceptionHandler(X.class)` | 6 | Handles X and its subclasses.  The handler with the most specific type wins |
 
 ## Ports
 
