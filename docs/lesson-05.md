@@ -95,8 +95,8 @@ A transfer is a **resource of its own** (`/transfers`).  It is not
   `balance` becomes a number.  The domain keeps its own types.
 
 The request DTOs (`OpenAccountRequest`, `MoneyRequest`, `TransferRequest`) are
-**records inside the controller** that uses them.  Only the web adapter needs
-them.  Thus, they do not have their own files.
+**records inside the controller** that uses them.  They do not have their
+own files, because only the web adapter needs them.
 
 ### 3. Spring and Jackson convert the types
 
@@ -127,8 +127,8 @@ class AccountControllerTests {
 
 - `@WebMvcTest` starts **only the web layer**: the controller in the
   annotation, Jackson, the MVC configuration and MockMvc.  It does not start
-  services, adapters or a real HTTP server.  Thus, the test must supply the
-  dependencies of the controller.  In this course, these are `@MockitoBean`
+  services, adapters or a real HTTP server.  This is why the test must supply
+  the dependencies of the controller.  In this course, these are `@MockitoBean`
   mocks of the ports.
 - **`MockMvcTester`** is a MockMvc with AssertJ assertions:
 
@@ -149,7 +149,7 @@ class AccountControllerTests {
 ### 5. Mocks in this lesson, fakes in lesson 4
 
 The controller test asks this question: **"Did the HTTP request become the
-correct port call?"**  This question is about a call.  Thus, a mock is
+correct port call?"**  This question is about a call, so a mock is
 correct:
 
 ```java
@@ -158,10 +158,10 @@ verify(deposit).deposit(new DepositUseCase.Command(alice.id(), Money.of("25.50",
 
 This line examines the UUID, the amount, the currency and the scale of the
 `Money`.  It works because **the commands are records**.  Two records with the
-same values are equal.  Thus, the test does not need an `ArgumentCaptor`.
+same values are equal, so the test does not need an `ArgumentCaptor`.
 
 In lesson 4, the question was: "Did the service store the correct result?"
-This question is about the state.  Thus, a fake was correct.
+This question is about the state, so a fake was correct.
 
 This table shows the test pyramid at this time.  The times come from
 `./mvn verify`:
@@ -203,7 +203,7 @@ connects each exception to the correct status, with an RFC 9457
 - **The request body contains `owner`.**  It means that any person can open an
   account for a different person.  Lesson 10 takes the owner from the JWT.
 - **Deposits and withdrawals return the changed account.**  The use case
-  returns nothing.  Thus, the controller calls `getAccount` after the
+  returns nothing, so the controller calls `getAccount` after the
   change.  This is a second load and a second transaction.  Between the two
   calls, a different request can change the account.  A 204 response
   without a body is also correct.  Then the client sends a `GET` when it
@@ -259,8 +259,8 @@ connects each exception to the correct status, with an RFC 9457
 Each controller serves one resource: `/accounts` or `/transfers`.  This is
 the same decision as for the services in lesson 4: group the code that
 belongs together.  One controller for all endpoints is also correct for
-a small API.  The clients see only the URLs.  Thus, you can merge or divide
-the controllers later.
+a small API.  Because the clients see only the URLs, you can merge or
+divide the controllers later.
 </details>
 
 <details>
@@ -270,8 +270,8 @@ return type of the use case?</summary>
 The ports belong to the application.  A DTO belongs to the web adapter.  If
 a port returns a web DTO, the application depends on the adapter.  This
 breaks the rule that all dependencies point inward.  A different adapter, for
-example a message consumer, also needs a different format.  Thus, each
-adapter makes its own DTO from the domain object.
+example a message consumer, also needs a different format.  For this
+reason, each adapter makes its own DTO from the domain object.
 </details>
 
 <details>
@@ -289,7 +289,7 @@ starts faster, and a failure points to the web layer.  Lesson 8 uses
 <summary>Why does Jackson 3 write an <code>Instant</code> as text?</summary>
 
 Spring Boot 4 uses Jackson 3.  In Jackson 3, the default value of
-`WRITE_DATES_AS_TIMESTAMPS` is `false`.  Thus, Jackson writes dates and times
+`WRITE_DATES_AS_TIMESTAMPS` is `false`, so Jackson writes dates and times
 as ISO-8601 text.  With Jackson 2, Spring Boot set this value to `false`
 itself.  Jackson 2 without Spring Boot wrote a number.  Also, the package
 names changed from `com.fasterxml.jackson` to `tools.jackson`.  The
@@ -300,7 +300,7 @@ annotations stay in `com.fasterxml.jackson.annotation`.
 <summary>Why is the HTTP status of a deposit 200 and not 201?</summary>
 
 A deposit does not make a new resource that the client can get with its own
-URL.  It changes the account.  Thus, 201 Created is not correct.  If the API
+URL.  It changes the account, so 201 Created is not correct.  If the API
 had `GET /accounts/{id}/deposits/{depositId}`, then 201 with a `Location`
 header would be correct.
 </details>

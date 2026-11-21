@@ -64,8 +64,8 @@ object:
 - **Type conversion.**  Boot changes `"10000"` to a `BigDecimal`, and
   `[EUR, USD]` to a `List<Currency>`.
 - **No changes after startup.**  A record gets its values through its
-  constructor.  It has no setters.  Thus, no code can change the
-  configuration at runtime.
+  constructor.  It has no setters, so no code can change the configuration
+  at runtime.
 - **One bean.**  A service injects `BankProperties`.  It does not inject ten
   separate strings.
 - **Relaxed names.**  `max-amount`, `maxAmount` and `MAX_AMOUNT` all bind to

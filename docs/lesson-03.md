@@ -75,8 +75,8 @@ same value.  `Money` follows these rules:
 - **It does not change.**  `plus` and `minus` return a new `Money`.  A record
   gives you this behavior.  A record also gives you `equals` and `hashCode`
   for all fields.
-- **The constructor examines the input.**  Thus, an incorrect `Money` cannot
-  exist, and other code does not have to examine it again.  The compact
+- **The constructor examines the input.**  As a result, an incorrect `Money`
+  cannot exist, and other code does not have to examine it again.  The compact
   constructor of the record does the checks:
 
   ```java
@@ -87,7 +87,7 @@ same value.  `Money` follows these rules:
   ```
 
 - **It solves the `BigDecimal` problem from lesson 2.**  The currency sets the
-  scale: EUR has 2 decimals, JPY has 0 decimals.  Thus,
+  scale: EUR has 2 decimals, JPY has 0 decimals.  For this reason,
   `Money.of("10","EUR").equals(Money.of("10.00","EUR"))` is `true`.  `Money`
   refuses `Money.of("1.5","JPY")`.
 - **`RoundingMode.UNNECESSARY` throws an exception.  It does not round.**  The
@@ -178,8 +178,8 @@ two accounts together, or save no account.  Lesson 4 does this with
 
 - `deposit(Money, Instant at)`: the domain does not call `Instant.now()`.  The
   caller gives the time.  The tests use the fixed time
-  `Instant.parse("2026-11-01T10:00:00Z")`.  Thus, each test run gives the same
-  result.  Lesson 4 adds a `Clock` bean for the application.
+  `Instant.parse("2026-11-01T10:00:00Z")`, so that each test run gives the
+  same result.  Lesson 4 adds a `Clock` bean for the application.
 - `transfer(..., Money limit, ...)`: the limit comes from
   `bank.transfer.max-amount` (lesson 2).  The domain gets only a `Money`.  It
   knows that a limit exists.  It does not know the source of the limit.
@@ -239,7 +239,7 @@ The tests use this style:
 
 ## Summary
 
-- The domain is plain Java without framework imports.  Thus, its tests take
+- The domain is plain Java without framework imports, so its tests take
   milliseconds.
 - Value objects (`Money`, `AccountId`) do not change.  The constructor
   examines them.  Two value objects with the same values are equal.

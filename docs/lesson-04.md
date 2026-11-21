@@ -66,14 +66,14 @@ At this time, `UseCaseWiringTests` calls the use cases.
   calls.  A controller uses `TransferMoneyUseCase`.  It never uses
   `TransferMoneyService`.
 - **An outbound (driven) port** is an interface that the application calls.
-  An adapter implements it.  The application owns this interface.  Thus, the
-  interface uses domain types, for example
+  An adapter implements it.  Because the application owns this interface,
+  the interface uses domain types, for example
   `Optional<Account> load(AccountId)`.  It does not use JPA types.
 - **All arrows point inward.**  The adapter depends on the port.  The port
   does not know about the adapter.  This is dependency inversion.  It is the
   central idea of hexagonal architecture.
 
-`LoadAccountPort` and `SaveAccountPort` are two separate interfaces.  Thus,
+`LoadAccountPort` and `SaveAccountPort` are two separate interfaces, so
 a use case that only reads data needs only `LoadAccountPort`.  One adapter
 implements the two interfaces.
 
@@ -93,8 +93,8 @@ public interface TransferMoneyUseCase {
   it needs.  For example, the controller for transfers cannot open accounts.
 - **The command is a record in the port.**  The method has one typed
   parameter.  If you add a field, the method signature does not change.  The
-  command uses domain types (`AccountId`, `Money`).  Thus, the adapter must
-  convert the raw input before it calls the port.
+  command uses domain types (`AccountId`, `Money`).  This is why the adapter
+  must convert the raw input before it calls the port.
 - **The command examines the structure.  The domain examines the rules.**
   A command refuses `null`.  The domain decides if a withdrawal is permitted.
 - The name of a port that only reads data ends in `Query`, for example
@@ -102,8 +102,8 @@ public interface TransferMoneyUseCase {
 
 One service can implement more than one port.  For example,
 `AccountService` implements `OpenAccountUseCase`, `DepositUseCase`,
-`WithdrawUseCase` and `GetAccountQuery`.  The callers do not know this.
-Thus, you can divide the service later without a change to the callers.
+`WithdrawUseCase` and `GetAccountQuery`.  Because the callers do not know
+this, you can divide the service later without a change to the callers.
 
 ### 3. The service coordinates, the domain decides
 
@@ -127,8 +127,8 @@ a sign of a problem.  The rule belongs in the domain.  The service is
 responsible for these items:
 
 - **Lookups.**  "The account does not exist" is the result of a lookup.  It
-  is not a business rule.  Thus, `AccountNotFoundException` is in the
-  `application` package.
+  is not a business rule.  For this reason, `AccountNotFoundException` is in
+  the `application` package.
 - **Rules from the configuration.**  `open()` examines
   `bank.supported-currencies`.  If the currency is not in the list, it throws
   `UnsupportedCurrencyException`.
@@ -218,11 +218,11 @@ logic.
   exception commits the transaction.  The domain exceptions are unchecked.
   So, this is not a problem here.
 - **The in-memory adapter and the fake store the real `Account` objects.**
-  `load()` returns the object in the map, not a copy.  Thus, a change to
-  a loaded account is visible in the store immediately, also without
+  `load()` returns the object in the map, not a copy.  As a result, a change
+  to a loaded account is visible in the store immediately, also without
   `save()`.  A database returns a new object.  There, a change without
-  `save()` is lost.  Thus, the balance in the fake cannot show if the
-  service called `save()`.  For this reason, the fake records each call to
+  `save()` is lost.  This means that the balance in the fake cannot show if
+  the service called `save()`.  For this reason, the fake records each call to
   `save()` in the list `saved`, and the tests examine this list.
 - **The in-memory adapter has no locks.**  Two concurrent requests can
   change the same `Account` object.  Lesson 7a adds optimistic locks.
