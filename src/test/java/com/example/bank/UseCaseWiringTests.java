@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.aop.support.AopUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 
 import com.example.bank.application.port.in.DepositUseCase;
 import com.example.bank.application.port.in.GetAccountQuery;
@@ -16,9 +17,10 @@ import com.example.bank.application.port.in.TransferMoneyUseCase;
 import com.example.bank.domain.AccountId;
 import com.example.bank.domain.Money;
 
-// One check that Spring connects ports, services and the adapter, against the real database. The test knows only the port interfaces.
+// One check that Spring connects ports, services and the adapter, against a Postgres container. The test knows only the port interfaces.
 // Spring decides which class implements them and which adapter stores the data.
 @SpringBootTest
+@Import(TestcontainersConfiguration.class)
 class UseCaseWiringTests {
 
     @Autowired OpenAccountUseCase openAccount;

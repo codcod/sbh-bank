@@ -90,6 +90,14 @@ docker compose exec db psql -U bank -d bank -c 'select version, description, suc
 SPRING_JPA_SHOW_SQL=true                 # An environment variable: show each SQL statement.
 ```
 
+## Commands (lesson 7b)
+
+```bash
+./mvn verify                             # The tests start their own Postgres containers.  Compose is not necessary.
+./mvn test -Dtest=AccountPersistenceAdapterTests   # Run only the @DataJpaTest slice.
+docker ps -a --filter label=org.testcontainers     # Show the containers of Testcontainers.  After the build, the list is empty.
+```
+
 ## Annotations
 
 | Annotation | Lesson | Function |
@@ -126,6 +134,11 @@ SPRING_JPA_SHOW_SQL=true                 # An environment variable: show each SQ
 | `@Embeddable` | 7a | A value that is stored in the rows of its owner.  A record is possible |
 | `@ElementCollection`, `@CollectionTable`, `@OrderColumn` | 7a | A list of embeddables in a separate table, in a fixed sequence |
 | `@Enumerated(EnumType.STRING)` | 7a | Stores an enum by its name, not by its position |
+| `@DataJpaTest` | 7b | A slice test: only the `DataSource`, Flyway, JPA and the repositories.  Each test is rolled back |
+| `@TestConfiguration` | 7b | A configuration class for tests.  A test uses it with `@Import` |
+| `@ServiceConnection` | 7b | On a container bean: Spring Boot gets the connection data from the container |
+| `@Import(X.class)` | 7b | Adds a configuration class or a bean class to the test context |
+| `@Transactional(propagation = NOT_SUPPORTED)` | 7b | On a test method: the test runs without a test transaction |
 
 ## Ports
 
