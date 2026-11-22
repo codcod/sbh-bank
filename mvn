@@ -3,7 +3,16 @@
 set -e
 TTY=""
 [ -t 1 ] && TTY="-it"
-exec docker run --rm $TTY \
+
+# Shortcut until lesson 7b: if the Compose network of this folder exists (docker compose up -d db),
+# join it, so that the @SpringBootTest tests reach Postgres as db:5432. Lesson 7b uses Testcontainers instead.
+DB=""
+NET="$(basename "$PWD" | tr 'A-Z' 'a-z')_default"
+if docker network inspect "$NET" >/dev/null 2>&1; then
+  DB="--network $NET -e SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/bank"
+fi
+
+exec docker run --rm $TTY $DB \
   -v "$PWD":/app \
   -v bank-m2:/root/.m2 \
   -w /app \

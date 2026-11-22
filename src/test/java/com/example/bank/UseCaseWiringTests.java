@@ -16,7 +16,7 @@ import com.example.bank.application.port.in.TransferMoneyUseCase;
 import com.example.bank.domain.AccountId;
 import com.example.bank.domain.Money;
 
-// One check that Spring connects ports, services and the adapter. The test knows only the port interfaces.
+// One check that Spring connects ports, services and the adapter, against the real database. The test knows only the port interfaces.
 // Spring decides which class implements them and which adapter stores the data.
 @SpringBootTest
 class UseCaseWiringTests {
@@ -40,9 +40,9 @@ class UseCaseWiringTests {
     }
 
     @Test
-    void transactionalIsInertWithoutATransactionManager() {
-        // No TransactionManager bean yet, so Boot does not wrap the services in transaction proxies.
-        // Lesson 7a adds JPA, which brings a TransactionManager. Then this becomes isTrue().
-        assertThat(AopUtils.isAopProxy(transfer)).isFalse();
+    void servicesAreTransactionalProxies() {
+        // The JPA starter brings a TransactionManager, so Boot wraps each @Transactional service in a proxy.
+        // In lessons 4 to 6 there was no TransactionManager, and this was false.
+        assertThat(AopUtils.isAopProxy(transfer)).isTrue();
     }
 }

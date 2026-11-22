@@ -2,6 +2,15 @@
 spring:
   application:
     name: bank
+  datasource:
+    # Postgres from compose.yaml, seen from your computer. Inside Compose, SPRING_DATASOURCE_URL overrides it.
+    url: jdbc:postgresql://localhost:5432/bank
+    username: bank
+    password: bank
+  jpa:
+    hibernate:
+      ddl-auto: validate   # Flyway owns the schema. Hibernate only checks that the entities match it.
+    open-in-view: false    # No database access while the JSON is written.
 
 bank:
   transfer:

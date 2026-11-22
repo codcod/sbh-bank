@@ -31,6 +31,20 @@ public class Account {
         return new Account(AccountId.newId(), owner, currency);
     }
 
+    // Rebuilds an account that was stored before. Only the persistence adapter calls this.
+    // It does not replay the history through deposit() and withdraw(), because the data comes from our own
+    // database and passed those rules when it was written. It checks only that the parts fit together.
+    public static Account restore(AccountId id, String owner, Currency currency, Money balance,
+                                  List<Transaction> transactions) {
+        Account account = new Account(id, owner, currency);
+        if (!balance.currency().equals(currency)) {
+            throw new IllegalArgumentException("Balance " + balance + " is not in " + currency);
+        }
+        account.balance = balance;
+        account.transactions.addAll(transactions);
+        return account;
+    }
+
     public void deposit(Money amount, Instant at) {
         credit(amount, Transaction.Type.DEPOSIT, at);
     }

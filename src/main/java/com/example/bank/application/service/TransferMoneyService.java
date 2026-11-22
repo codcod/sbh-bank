@@ -33,7 +33,6 @@ class TransferMoneyService implements TransferMoneyUseCase {
     }
 
     // One transaction for both saves: with a real database, both accounts change or neither does.
-    // The in-memory adapter has no transactions. @Transactional starts to work in lesson 7a.
     @Override
     @Transactional
     public void transfer(Command command) {

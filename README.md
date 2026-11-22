@@ -39,7 +39,7 @@ We publish the lessons one at a time.  The lessons with a link are available.
 | 4 | [Ports and use cases](docs/lesson-04.md) | Inbound and outbound ports, application services, the correct location of `@Transactional` |
 | 5 | [Web adapter](docs/lesson-05.md) | `@RestController`, request and response DTOs, `@WebMvcTest` |
 | 6 | [Validation and errors](docs/lesson-06.md) | Bean Validation, `@RestControllerAdvice`, `ProblemDetail` (RFC 9457) |
-| 7a | Persistence adapter | JPA entities that are separate from the domain, Flyway migrations, optimistic locking |
+| 7a | [Persistence adapter](docs/lesson-07a.md) | JPA entities that are separate from the domain, Flyway migrations, optimistic locking |
 | 7b | Testcontainers | `@DataJpaTest` with a real Postgres, `@ServiceConnection` |
 | 8 | Integration tests | `@SpringBootTest` from end to end, a test for concurrent transfers |
 | 9 | Architecture tests | ArchUnit rules for the hexagonal dependency rule |

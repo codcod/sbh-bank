@@ -81,6 +81,15 @@ curl -s localhost:8080/accounts/00000000-0000-0000-0000-000000000000            
 ./mvn -q spring-boot:run -Dspring-boot.run.arguments="--bank.transfer.max-amount=-1"             # The result is APPLICATION FAILED TO START.
 ```
 
+## Commands (lesson 7a)
+
+```bash
+docker compose up -d db                  # Start the database before ./mvn verify.  Lesson 7b removes this step.
+docker compose exec db psql -U bank -d bank -c 'select owner, balance, version from accounts'
+docker compose exec db psql -U bank -d bank -c 'select version, description, success from flyway_schema_history'
+SPRING_JPA_SHOW_SQL=true                 # An environment variable: show each SQL statement.
+```
+
 ## Annotations
 
 | Annotation | Lesson | Function |
@@ -111,6 +120,12 @@ curl -s localhost:8080/accounts/00000000-0000-0000-0000-000000000000            
 | `@Validated` | 6 | On a `@ConfigurationProperties` class: validates the configuration at the start |
 | `@RestControllerAdvice` | 6 | Exception handlers for all controllers.  The return value becomes the response body |
 | `@ExceptionHandler(X.class)` | 6 | Handles X and its subclasses.  The handler with the most specific type wins |
+| `@Entity`, `@Table(name = "...")` | 7a | A JPA entity and its table |
+| `@Id` | 7a | The field of the primary key |
+| `@Version` | 7a | Optimistic locking: each `UPDATE` examines and increases this value |
+| `@Embeddable` | 7a | A value that is stored in the rows of its owner.  A record is possible |
+| `@ElementCollection`, `@CollectionTable`, `@OrderColumn` | 7a | A list of embeddables in a separate table, in a fixed sequence |
+| `@Enumerated(EnumType.STRING)` | 7a | Stores an enum by its name, not by its position |
 
 ## Ports
 

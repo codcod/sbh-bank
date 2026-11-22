@@ -13,6 +13,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -113,6 +114,17 @@ class ApiErrorTests {
         assertThat(post("/accounts", """
                 {"owner": "x", "currency": "CHF"}"""))
                 .hasStatus(HttpStatus.UNPROCESSABLE_CONTENT);
+    }
+
+    @Test
+    void concurrentChangeIs409() {
+        willThrow(new OptimisticLockingFailureException("Row was updated by another transaction"))
+                .given(deposit).deposit(any());
+
+        assertThat(post("/accounts/" + ID + "/deposits", """
+                {"amount": 10, "currency": "EUR"}"""))
+                .hasStatus(HttpStatus.CONFLICT)
+                .bodyJson().extractingPath("$.detail").isEqualTo("The account was changed by a different request. Try again.");
     }
 
     @Test

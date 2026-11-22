@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.tuple;
 
 import java.time.Instant;
 import java.util.Currency;
+import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
@@ -20,6 +21,20 @@ class AccountTest {
 
         assertThat(account.balance()).isEqualTo(Money.zero(EUR));
         assertThat(account.transactions()).isEmpty();
+    }
+
+    @Test
+    void restoredAccountKeepsItsStateAndFollowsTheRules() {
+        AccountId id = AccountId.newId();
+        Transaction earlier = new Transaction(Transaction.Type.DEPOSIT, Money.of("50", "EUR"), Money.of("50", "EUR"), NOW);
+
+        Account account = Account.restore(id, "alice", EUR, Money.of("50", "EUR"), List.of(earlier));
+
+        assertThat(account.id()).isEqualTo(id);
+        assertThat(account.balance()).isEqualTo(Money.of("50", "EUR"));
+        assertThat(account.transactions()).containsExactly(earlier);
+        assertThatThrownBy(() -> account.withdraw(Money.of("50.01", "EUR"), NOW))
+                .isInstanceOf(InsufficientFundsException.class);
     }
 
     @Test
