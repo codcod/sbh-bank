@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.willThrow;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 
 import java.util.Currency;
 import java.util.List;
@@ -13,6 +14,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -34,6 +36,7 @@ import com.example.bank.domain.Money;
 // One test for each error that the API can return. @WebMvcTest also loads @RestControllerAdvice beans,
 // so ApiExceptionHandler is active here, although no test names it.
 @WebMvcTest({AccountController.class, TransferController.class})
+@Import(SecurityConfig.class)
 class ApiErrorTests {
 
     static final MediaType PROBLEM_JSON = MediaType.APPLICATION_PROBLEM_JSON;
@@ -47,8 +50,13 @@ class ApiErrorTests {
     @MockitoBean GetAccountQuery getAccount;
     @MockitoBean TransferMoneyUseCase transferMoney;
 
+    // All requests come from an authenticated user. AccountControllerTests checks the 401 without a token.
     MvcTestResult post(String uri, String json) {
-        return mvc.post().uri(uri).contentType(MediaType.APPLICATION_JSON).content(json).exchange();
+        return mvc.post().uri(uri).with(jwt()).contentType(MediaType.APPLICATION_JSON).content(json).exchange();
+    }
+
+    MvcTestResult get(String uri, Object... vars) {
+        return mvc.get().uri(uri, vars).with(jwt()).exchange();
     }
 
     @Test
@@ -57,7 +65,7 @@ class ApiErrorTests {
 
         assertThat(result).hasStatus(HttpStatus.BAD_REQUEST).hasContentTypeCompatibleWith(PROBLEM_JSON);
         assertThat(result).bodyJson().extractingPath("$.errors[*].field").asArray()
-                .containsExactlyInAnyOrder("owner", "currency");
+                .containsExactly("currency");
         verifyNoInteractions(openAccount);
     }
 
@@ -77,16 +85,16 @@ class ApiErrorTests {
 
     @Test
     void malformedIdIs400Problem() {
-        assertThat(mvc.get().uri("/accounts/nope").exchange())
+        assertThat(get("/accounts/nope"))
                 .hasStatus(HttpStatus.BAD_REQUEST).hasContentTypeCompatibleWith(PROBLEM_JSON);
     }
 
     @Test
     void unknownAccountIs404() {
         AccountId id = new AccountId(ID);
-        given(getAccount.getAccount(id)).willThrow(new AccountNotFoundException(id));
+        given(getAccount.getAccount(any(), any())).willThrow(new AccountNotFoundException(id));
 
-        assertThat(mvc.get().uri("/accounts/{id}", ID).exchange())
+        assertThat(get("/accounts/{id}", ID))
                 .hasStatus(HttpStatus.NOT_FOUND)
                 .bodyJson().isLenientlyEqualTo("""
                         {"status": 404, "title": "Not Found", "detail": "Account %s not found", "instance": "/accounts/%s"}
@@ -112,7 +120,7 @@ class ApiErrorTests {
                 new UnsupportedCurrencyException(Currency.getInstance("CHF"), List.of(Currency.getInstance("EUR"))));
 
         assertThat(post("/accounts", """
-                {"owner": "x", "currency": "CHF"}"""))
+                {"currency": "CHF"}"""))
                 .hasStatus(HttpStatus.UNPROCESSABLE_CONTENT);
     }
 

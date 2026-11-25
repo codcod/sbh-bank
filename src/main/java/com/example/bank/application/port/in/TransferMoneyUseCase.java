@@ -9,11 +9,13 @@ public interface TransferMoneyUseCase {
 
     void transfer(Command command);
 
-    record Command(AccountId from, AccountId to, Money amount) {
+    // caller: the user who sends the request. It must own the from account. The to account can belong to anyone.
+    record Command(AccountId from, AccountId to, Money amount, String caller) {
         public Command {
             Objects.requireNonNull(from, "from");
             Objects.requireNonNull(to, "to");
             Objects.requireNonNull(amount, "amount");
+            Objects.requireNonNull(caller, "caller");
         }
     }
 }

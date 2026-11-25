@@ -50,7 +50,7 @@ class AccountService implements OpenAccountUseCase, DepositUseCase, WithdrawUseC
     @Override
     @Transactional
     public void deposit(DepositUseCase.Command command) {
-        Account account = load(command.accountId());
+        Account account = load(command.accountId(), command.caller());
         account.deposit(command.amount(), Instant.now(clock));
         saveAccountPort.save(account);
     }
@@ -58,18 +58,22 @@ class AccountService implements OpenAccountUseCase, DepositUseCase, WithdrawUseC
     @Override
     @Transactional
     public void withdraw(WithdrawUseCase.Command command) {
-        Account account = load(command.accountId());
+        Account account = load(command.accountId(), command.caller());
         account.withdraw(command.amount(), Instant.now(clock));
         saveAccountPort.save(account);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public Account getAccount(AccountId id) {
-        return load(id);
+    public Account getAccount(AccountId id, String caller) {
+        return load(id, caller);
     }
 
-    private Account load(AccountId id) {
-        return loadAccountPort.load(id).orElseThrow(() -> new AccountNotFoundException(id));
+    // The account of a different user looks the same as no account: a 404, not a 403.
+    // So a caller cannot find out which account ids exist.
+    private Account load(AccountId id, String caller) {
+        return loadAccountPort.load(id)
+                .filter(account -> account.owner().equals(caller))
+                .orElseThrow(() -> new AccountNotFoundException(id));
     }
 }

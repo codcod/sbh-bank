@@ -12,7 +12,6 @@ import com.example.bank.application.port.out.LoadAccountPort;
 import com.example.bank.application.port.out.SaveAccountPort;
 import com.example.bank.config.BankProperties;
 import com.example.bank.domain.Account;
-import com.example.bank.domain.AccountId;
 import com.example.bank.domain.Money;
 import com.example.bank.domain.MoneyTransfer;
 
@@ -36,8 +35,10 @@ class TransferMoneyService implements TransferMoneyUseCase {
     @Override
     @Transactional
     public void transfer(Command command) {
-        Account from = load(command.from());
-        Account to = load(command.to());
+        Account from = loadAccountPort.load(command.from())
+                .filter(account -> account.owner().equals(command.caller())) // only from your own account
+                .orElseThrow(() -> new AccountNotFoundException(command.from()));
+        Account to = loadAccountPort.load(command.to()).orElseThrow(() -> new AccountNotFoundException(command.to()));
         // Configuration becomes a plain domain value. The domain never sees BankProperties.
         Money limit = new Money(bankProperties.transfer().maxAmount(), command.amount().currency());
 
@@ -45,9 +46,5 @@ class TransferMoneyService implements TransferMoneyUseCase {
 
         saveAccountPort.save(from);
         saveAccountPort.save(to);
-    }
-
-    private Account load(AccountId id) {
-        return loadAccountPort.load(id).orElseThrow(() -> new AccountNotFoundException(id));
     }
 }

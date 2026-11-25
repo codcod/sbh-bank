@@ -1,6 +1,7 @@
 package com.example.bank.adapter.in.web;
 
 import java.math.BigDecimal;
+import java.security.Principal;
 import java.util.Currency;
 import java.util.UUID;
 
@@ -34,10 +35,11 @@ class TransferController {
 
     @PostMapping("/transfers")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void transfer(@Valid @RequestBody TransferRequest request) {
+    void transfer(@Valid @RequestBody TransferRequest request, Principal user) {
         transferMoney.transfer(new TransferMoneyUseCase.Command(
                 new AccountId(request.from()),
                 new AccountId(request.to()),
-                new Money(request.amount(), request.currency())));
+                new Money(request.amount(), request.currency()),
+                user.getName()));
     }
 }

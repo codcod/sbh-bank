@@ -38,7 +38,7 @@ class AccountServiceTest {
         AccountId id = service.open(new OpenAccountUseCase.Command("alice", EUR));
 
         assertThat(store.saved).containsExactly(id);
-        assertThat(service.getAccount(id).balance()).isEqualTo(Money.zero(EUR));
+        assertThat(service.getAccount(id, "alice").balance()).isEqualTo(Money.zero(EUR));
     }
 
     @Test
@@ -53,7 +53,7 @@ class AccountServiceTest {
     void depositLoadsChangesAndSaves() {
         Account account = store.given(Account.open("alice", EUR));
 
-        service.deposit(new DepositUseCase.Command(account.id(), Money.of("100", "EUR")));
+        service.deposit(new DepositUseCase.Command(account.id(), Money.of("100", "EUR"), "alice"));
 
         assertThat(store.saved).containsExactly(account.id());
         assertThat(account.balance()).isEqualTo(Money.of("100", "EUR"));
@@ -64,7 +64,7 @@ class AccountServiceTest {
     void failedWithdrawalIsNotSaved() {
         Account account = store.given(Account.open("alice", EUR));
 
-        assertThatThrownBy(() -> service.withdraw(new WithdrawUseCase.Command(account.id(), Money.of("1", "EUR"))))
+        assertThatThrownBy(() -> service.withdraw(new WithdrawUseCase.Command(account.id(), Money.of("1", "EUR"), "alice")))
                 .isInstanceOf(InsufficientFundsException.class);
 
         assertThat(store.saved).isEmpty();
@@ -74,8 +74,20 @@ class AccountServiceTest {
     void unknownAccount() {
         AccountId unknown = AccountId.newId();
 
-        assertThatThrownBy(() -> service.getAccount(unknown))
+        assertThatThrownBy(() -> service.getAccount(unknown, "alice"))
                 .isInstanceOf(AccountNotFoundException.class)
                 .hasMessageContaining(unknown.toString());
+    }
+
+    @Test
+    void accountOfADifferentUserIsNotFound() {
+        Account account = store.given(Account.open("alice", EUR));
+
+        // The same exception as for an unknown id, so the web adapter answers 404 in both cases.
+        assertThatThrownBy(() -> service.getAccount(account.id(), "mallory"))
+                .isInstanceOf(AccountNotFoundException.class);
+        assertThatThrownBy(() -> service.deposit(new DepositUseCase.Command(account.id(), Money.of("1", "EUR"), "mallory")))
+                .isInstanceOf(AccountNotFoundException.class);
+        assertThat(store.saved).isEmpty();
     }
 }

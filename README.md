@@ -43,7 +43,7 @@ We publish the lessons one at a time.  The lessons with a link are available.
 | 7b | [Testcontainers](docs/lesson-07b.md) | `@DataJpaTest` with a real Postgres, `@ServiceConnection` |
 | 8 | [Integration tests](docs/lesson-08.md) | `@SpringBootTest` from end to end, a test for concurrent transfers |
 | 9 | [Architecture tests](docs/lesson-09.md) | ArchUnit rules for the hexagonal dependency rule |
-| 10 | Security | The filter chain, a JWT resource server, method security, security tests |
+| 10 | [Security](docs/lesson-10.md) | The filter chain, a JWT resource server, the ownership check in the use cases, tests for security |
 | 11 | Observability | Actuator, health groups, Micrometer metrics |
 | 12 | Packaging | A layered Docker image, and the full stack in Compose |
 

@@ -43,7 +43,7 @@ class TransferMoneyServiceTest {
 
     @Test
     void transfersAndSavesBothAccounts() {
-        service.transfer(new Command(alice.id(), bob.id(), Money.of("60", "EUR")));
+        service.transfer(new Command(alice.id(), bob.id(), Money.of("60", "EUR"), "alice"));
 
         assertThat(store.saved).containsExactly(alice.id(), bob.id());
         assertThat(alice.balance()).isEqualTo(Money.of("440", "EUR"));
@@ -52,7 +52,7 @@ class TransferMoneyServiceTest {
 
     @Test
     void configuredLimitIsApplied() {
-        assertThatThrownBy(() -> service.transfer(new Command(alice.id(), bob.id(), Money.of("100.01", "EUR"))))
+        assertThatThrownBy(() -> service.transfer(new Command(alice.id(), bob.id(), Money.of("100.01", "EUR"), "alice")))
                 .isInstanceOf(TransferLimitExceededException.class)
                 .hasMessageContaining("100.00 EUR");
 
@@ -63,7 +63,17 @@ class TransferMoneyServiceTest {
     void unknownTargetSavesNothing() {
         AccountId unknown = AccountId.newId();
 
-        assertThatThrownBy(() -> service.transfer(new Command(alice.id(), unknown, Money.of("10", "EUR"))))
+        assertThatThrownBy(() -> service.transfer(new Command(alice.id(), unknown, Money.of("10", "EUR"), "alice")))
+                .isInstanceOf(AccountNotFoundException.class);
+
+        assertThat(store.saved).isEmpty();
+        assertThat(alice.balance()).isEqualTo(Money.of("500", "EUR"));
+    }
+
+    @Test
+    void onlyTheOwnerCanTransferFromAnAccount() {
+        // bob asks to move money from the account of alice to his own account.
+        assertThatThrownBy(() -> service.transfer(new Command(alice.id(), bob.id(), Money.of("10", "EUR"), "bob")))
                 .isInstanceOf(AccountNotFoundException.class);
 
         assertThat(store.saved).isEmpty();

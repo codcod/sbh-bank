@@ -20,3 +20,6 @@ bank:
   transfer:
     max-amount: 10000
   supported-currencies: [EUR, USD]
+  jwt:
+    # Shortcut: a known secret in Git, good only for dev and tests. The prod profile reads BANK_JWT_SECRET instead.
+    secret: dev-secret-for-local-tests-only-0123456789

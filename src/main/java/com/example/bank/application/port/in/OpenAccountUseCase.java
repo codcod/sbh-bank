@@ -10,6 +10,7 @@ public interface OpenAccountUseCase {
 
     AccountId open(Command command);
 
+    // owner: the user who sends the request. The web adapter takes it from the token, never from the body.
     record Command(String owner, Currency currency) {
         public Command {
             Objects.requireNonNull(owner, "owner");

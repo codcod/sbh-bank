@@ -7,3 +7,9 @@ logging:
   structured:
     format:
       console: ecs
+
+bank:
+  jwt:
+    # No default value. Without the variable, the value stays the text "${BANK_JWT_SECRET}". That is shorter than
+    # 32 characters, so the @Size check in JwtProperties stops the app.
+    secret: ${BANK_JWT_SECRET}

@@ -2,11 +2,11 @@ package com.example.bank.adapter.in.web;
 
 import java.math.BigDecimal;
 import java.net.URI;
+import java.security.Principal;
 import java.util.Currency;
 import java.util.UUID;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
@@ -27,12 +27,13 @@ import com.example.bank.domain.Money;
 
 // Inbound (driving) adapter: HTTP request to command, command to port call, result to response DTO.
 // No business logic here. It depends only on port interfaces, never on the services behind them.
+// Principal is the user from the token. Its name is the sub claim of the JWT.
 @RestController
 @RequestMapping("/accounts")
 class AccountController {
 
-    // The owner is a plain field until lesson 10. Then it comes from the JWT.
-    record OpenAccountRequest(@NotBlank String owner, @NotNull Currency currency) {
+    // No owner field: the owner is the user from the token.
+    record OpenAccountRequest(@NotNull Currency currency) {
     }
 
     record MoneyRequest(@NotNull @Positive BigDecimal amount, @NotNull Currency currency) {
@@ -56,27 +57,28 @@ class AccountController {
 
     // 201 Created, with a Location header that points to the new resource.
     @PostMapping
-    ResponseEntity<AccountResponse> open(@Valid @RequestBody OpenAccountRequest request) {
-        AccountId id = openAccount.open(new OpenAccountUseCase.Command(request.owner(), request.currency()));
-        return ResponseEntity.created(URI.create("/accounts/" + id)).body(AccountResponse.from(getAccount.getAccount(id)));
+    ResponseEntity<AccountResponse> open(@Valid @RequestBody OpenAccountRequest request, Principal user) {
+        AccountId id = openAccount.open(new OpenAccountUseCase.Command(user.getName(), request.currency()));
+        return ResponseEntity.created(URI.create("/accounts/" + id))
+                .body(AccountResponse.from(getAccount.getAccount(id, user.getName())));
     }
 
     @GetMapping("/{id}")
-    AccountResponse get(@PathVariable UUID id) {
-        return AccountResponse.from(getAccount.getAccount(new AccountId(id)));
+    AccountResponse get(@PathVariable UUID id, Principal user) {
+        return AccountResponse.from(getAccount.getAccount(new AccountId(id), user.getName()));
     }
 
     @PostMapping("/{id}/deposits")
-    AccountResponse deposit(@PathVariable UUID id, @Valid @RequestBody MoneyRequest request) {
+    AccountResponse deposit(@PathVariable UUID id, @Valid @RequestBody MoneyRequest request, Principal user) {
         AccountId accountId = new AccountId(id);
-        deposit.deposit(new DepositUseCase.Command(accountId, request.toMoney()));
-        return AccountResponse.from(getAccount.getAccount(accountId));
+        deposit.deposit(new DepositUseCase.Command(accountId, request.toMoney(), user.getName()));
+        return AccountResponse.from(getAccount.getAccount(accountId, user.getName()));
     }
 
     @PostMapping("/{id}/withdrawals")
-    AccountResponse withdraw(@PathVariable UUID id, @Valid @RequestBody MoneyRequest request) {
+    AccountResponse withdraw(@PathVariable UUID id, @Valid @RequestBody MoneyRequest request, Principal user) {
         AccountId accountId = new AccountId(id);
-        withdraw.withdraw(new WithdrawUseCase.Command(accountId, request.toMoney()));
-        return AccountResponse.from(getAccount.getAccount(accountId));
+        withdraw.withdraw(new WithdrawUseCase.Command(accountId, request.toMoney(), user.getName()));
+        return AccountResponse.from(getAccount.getAccount(accountId, user.getName()));
     }
 }

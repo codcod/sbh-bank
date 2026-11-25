@@ -9,10 +9,12 @@ public interface DepositUseCase {
 
     void deposit(Command command);
 
-    record Command(AccountId accountId, Money amount) {
+    // caller: the user who sends the request. Only the owner of the account can use it.
+    record Command(AccountId accountId, Money amount, String caller) {
         public Command {
             Objects.requireNonNull(accountId, "accountId");
             Objects.requireNonNull(amount, "amount");
+            Objects.requireNonNull(caller, "caller");
         }
     }
 }

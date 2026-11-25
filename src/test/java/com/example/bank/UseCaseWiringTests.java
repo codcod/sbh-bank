@@ -34,11 +34,11 @@ class UseCaseWiringTests {
         AccountId alice = openAccount.open(new OpenAccountUseCase.Command("alice", eur));
         AccountId bob = openAccount.open(new OpenAccountUseCase.Command("bob", eur));
 
-        deposit.deposit(new DepositUseCase.Command(alice, Money.of("100", "EUR")));
-        transfer.transfer(new TransferMoneyUseCase.Command(alice, bob, Money.of("40", "EUR")));
+        deposit.deposit(new DepositUseCase.Command(alice, Money.of("100", "EUR"), "alice"));
+        transfer.transfer(new TransferMoneyUseCase.Command(alice, bob, Money.of("40", "EUR"), "alice"));
 
-        assertThat(getAccount.getAccount(alice).balance()).isEqualTo(Money.of("60", "EUR"));
-        assertThat(getAccount.getAccount(bob).balance()).isEqualTo(Money.of("40", "EUR"));
+        assertThat(getAccount.getAccount(alice, "alice").balance()).isEqualTo(Money.of("60", "EUR"));
+        assertThat(getAccount.getAccount(bob, "bob").balance()).isEqualTo(Money.of("40", "EUR"));
     }
 
     @Test

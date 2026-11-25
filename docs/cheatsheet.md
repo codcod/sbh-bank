@@ -111,6 +111,14 @@ docker ps -a --filter label=org.testcontainers     # Show the containers of Test
 ./mvn test -Dtest=ArchitectureTest        # Run only the ArchUnit rules (approximately 1 s).
 ```
 
+## Commands (lesson 10)
+
+```bash
+T=$(curl -s -X POST 'localhost:8080/dev/token?sub=alice')    # Get a token for alice (dev profile only).
+curl -s localhost:8080/accounts/<id> -H "Authorization: Bearer $T"
+echo "$T" | cut -d. -f2 | tr '_-' '/+' | base64 -d          # Show the claims.  If base64 gives an error, add "=".
+```
+
 ## Annotations
 
 | Annotation | Lesson | Function |
@@ -156,6 +164,9 @@ docker ps -a --filter label=org.testcontainers     # Show the containers of Test
 | `@AutoConfigureRestTestClient` | 8 | Makes a `RestTestClient` bean that sends requests to the random port |
 | `@AnalyzeClasses(packages = ...)` | 9 | ArchUnit: the compiled classes that the `@ArchTest` rules of the class examine |
 | `@ArchTest` | 9 | ArchUnit: a `static final ArchRule` field that runs as one test |
+| `@EnableConfigurationProperties(X.class)` | 10 | Registers one `@ConfigurationProperties` class.  It also works in a slice test that imports the configuration |
+| `@Profile("dev")` | 10 | The bean exists only if the profile is active |
+| `jwt()` (`spring-security-test`) | 10 | MockMvc: the request comes from an authenticated JWT user.  There is no signature, no decoder and no CSRF check |
 
 ## Ports
 
