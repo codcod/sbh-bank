@@ -105,6 +105,12 @@ docker ps -a --filter label=org.testcontainers     # Show the containers of Test
 ./mvn test -Dtest='*Test'                   # Run only the fast tests without Spring (32 tests, no containers).
 ```
 
+## Commands (lesson 9)
+
+```bash
+./mvn test -Dtest=ArchitectureTest        # Run only the ArchUnit rules (approximately 1 s).
+```
+
 ## Annotations
 
 | Annotation | Lesson | Function |
@@ -148,6 +154,8 @@ docker ps -a --filter label=org.testcontainers     # Show the containers of Test
 | `@Transactional(propagation = NOT_SUPPORTED)` | 7b | On a test method: the test runs without a test transaction |
 | `@SpringBootTest(webEnvironment = RANDOM_PORT)` | 8 | Starts the full application with a real server on a free port |
 | `@AutoConfigureRestTestClient` | 8 | Makes a `RestTestClient` bean that sends requests to the random port |
+| `@AnalyzeClasses(packages = ...)` | 9 | ArchUnit: the compiled classes that the `@ArchTest` rules of the class examine |
+| `@ArchTest` | 9 | ArchUnit: a `static final ArchRule` field that runs as one test |
 
 ## Ports
 
