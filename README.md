@@ -41,7 +41,7 @@ We publish the lessons one at a time.  The lessons with a link are available.
 | 6 | [Validation and errors](docs/lesson-06.md) | Bean Validation, `@RestControllerAdvice`, `ProblemDetail` (RFC 9457) |
 | 7a | [Persistence adapter](docs/lesson-07a.md) | JPA entities that are separate from the domain, Flyway migrations, optimistic locking |
 | 7b | [Testcontainers](docs/lesson-07b.md) | `@DataJpaTest` with a real Postgres, `@ServiceConnection` |
-| 8 | Integration tests | `@SpringBootTest` from end to end, a test for concurrent transfers |
+| 8 | [Integration tests](docs/lesson-08.md) | `@SpringBootTest` from end to end, a test for concurrent transfers |
 | 9 | Architecture tests | ArchUnit rules for the hexagonal dependency rule |
 | 10 | Security | The filter chain, a JWT resource server, method security, security tests |
 | 11 | Observability | Actuator, health groups, Micrometer metrics |

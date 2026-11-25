@@ -67,6 +67,12 @@
             <artifactId>spring-boot-testcontainers</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- RestTestClient for tests against the running server (RANDOM_PORT). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-resttestclient</artifactId>
+            <scope>test</scope>
+        </dependency>
         <!-- Starts a throwaway Postgres container for the tests. Boot manages the version. -->
         <dependency>
             <groupId>org.testcontainers</groupId>

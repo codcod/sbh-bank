@@ -98,6 +98,13 @@ SPRING_JPA_SHOW_SQL=true                 # An environment variable: show each SQ
 docker ps -a --filter label=org.testcontainers     # Show the containers of Testcontainers.  After the build, the list is empty.
 ```
 
+## Commands (lesson 8)
+
+```bash
+./mvn test -Dtest=BankApiIntegrationTests   # Run only the end-to-end tests on a random port.
+./mvn test -Dtest='*Test'                   # Run only the fast tests without Spring (32 tests, no containers).
+```
+
 ## Annotations
 
 | Annotation | Lesson | Function |
@@ -139,6 +146,8 @@ docker ps -a --filter label=org.testcontainers     # Show the containers of Test
 | `@ServiceConnection` | 7b | On a container bean: Spring Boot gets the connection data from the container |
 | `@Import(X.class)` | 7b | Adds a configuration class or a bean class to the test context |
 | `@Transactional(propagation = NOT_SUPPORTED)` | 7b | On a test method: the test runs without a test transaction |
+| `@SpringBootTest(webEnvironment = RANDOM_PORT)` | 8 | Starts the full application with a real server on a free port |
+| `@AutoConfigureRestTestClient` | 8 | Makes a `RestTestClient` bean that sends requests to the random port |
 
 ## Ports
 
