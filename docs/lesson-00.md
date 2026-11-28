@@ -108,7 +108,7 @@ healthcheck:
 `-it` connects the container to an interactive terminal.  With `-it`, Maven
 shows colors, and Ctrl-C stops Maven.  Without a terminal, `docker run -it`
 fails with the error "the input device is not a TTY".  This occurs in CI, in
-pipes and in scripts. `[ -t 1 ]` tests if the standard output is a terminal.
+pipes and in scripts.  `[ -t 1 ]` tests if the standard output is a terminal.
 The script adds `-it` only in this condition.
 </details>
 
@@ -125,7 +125,7 @@ The container sets the Maven version and the JDK version.
 image?</summary>
 
 The official `postgres` image has no healthcheck, because the correct check is
-different for each database and user.  That's why this project declares the
+different for each database and user.  For this reason, this project declares the
 healthcheck in Compose.  Then, other services can use `depends_on: { db: {
 condition: service_healthy } }`.
 </details>

@@ -104,7 +104,7 @@ source of each value.  Lesson 6 adds validation rules, for example `@Positive`.
 
 When a profile is active, Spring Boot loads `application-<profile>.yml`
 **after** `application.yml`.  The values in the profile file replace the
-default values. If the profile file does not set a key, Spring Boot uses the
+default values.  If the profile file does not set a key, Spring Boot uses the
 default value.  The second test for the `dev` profile examines this behavior.
 
 You can activate a profile in these ways:
@@ -125,7 +125,7 @@ prod: {"@timestamp":"...","log":{"level":"INFO","logger":"com.example.bank.BankA
 
 The `prod` line uses **structured logging**
 (`logging.structured.format.console: ecs`).  This function is part of Spring
-Boot. Each line is one JSON object.
+Boot.  Each line is one JSON object.
 
 ### 4. The sequence of the sources
 
@@ -151,8 +151,9 @@ docker compose run --rm --service-ports app \
   mvn -q spring-boot:run -Dspring-boot.run.arguments=--bank.transfer.max-amount=7
 ```
 
-That's the reason why containers are configured with environment variables.
-The same image runs in all environments, only the environment changes.
+For this reason, containers get their configuration from environment
+variables.  The same image runs in all environments.  Only the environment
+changes.
 
 ### 5. Names of environment variables
 

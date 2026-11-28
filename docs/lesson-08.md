@@ -24,7 +24,7 @@ corrects it.
 
 ```bash
 git checkout lesson-08
-./mvn verify                                   # Run tests (approximately 18 s).
+./mvn verify                                   # Run the 62 tests (approximately 18 s).
 ./mvn test -Dtest=BankApiIntegrationTests      # Run only the end-to-end tests.
 ```
 
@@ -202,10 +202,6 @@ fast tests: 32 tests, no containers, approximately 2 s.
   so each test opens new accounts.
 - **Each build now starts 5 containers.**  `RANDOM_PORT` is one more context
   configuration, so it gets one more container.
-- **A 409 is the usual response when many requests change the same
-  account.**  The application rejected 34 of 40 transfers.  A real client
-  must send the request again.  The server does not do this.
-
 - **A deadlock costs 1 s.**  Postgres waits for `deadlock_timeout` before it
   looks for deadlocks.  The failed test took 11 s.  When the tests pass, the
   full class takes approximately 2 s.

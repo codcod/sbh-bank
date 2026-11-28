@@ -213,7 +213,8 @@ logic.
 
 - **`@Transactional` uses a proxy.**  If a method calls a different
   `@Transactional` method in the same class, the call does not go through the
-  proxy.  In consequence, no new transaction starts.
+  proxy.  In consequence, Spring ignores the `@Transactional` settings of the
+  called method.
 - **By default, only unchecked exceptions cause a rollback.**  A checked
   exception commits the transaction.  The domain exceptions are unchecked.
   So, this is not a problem here.

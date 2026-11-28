@@ -25,7 +25,7 @@ a `@DataJpaTest` slice.  The production code does not change.
 ```bash
 git checkout lesson-07b
 docker compose down                          # Optional. The tests do not need the database from Compose now.
-./mvn verify                                 # Run tests (approximately 16 s).
+./mvn verify                                 # Run the 59 tests (approximately 16 s).
 docker ps -a --filter label=org.testcontainers   # Some seconds after the build, the list is empty.
 ```
 

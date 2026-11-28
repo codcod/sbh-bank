@@ -165,7 +165,7 @@ but was:
   com.example.bank.domain.InsufficientFundsException: ...    <- the wrong rule refused the transfer
 ```
 
-Methods `debit` and `credit` are **package-private**.  Only code in the
+The methods `debit` and `credit` are **package-private**.  Only code in the
 `domain` package can book `TRANSFER_IN` and `TRANSFER_OUT`.  At this time, that
 code is `MoneyTransfer`.  All other code must use `deposit`, `withdraw` or
 `MoneyTransfer.transfer`.

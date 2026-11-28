@@ -2,15 +2,17 @@
 
 This course is a practical refresher for developers who know core Spring.  You
 build one small, realistic service for bank accounts and transfers.  Each
-lesson adds one idea to the previous lesson.  Everything happens in Docker, you
-don't have to install Java or Maven.  The only prerequisites are: Docker
+lesson adds one idea to the previous lesson.  Everything happens in Docker.
+You do not have to install Java or Maven.  The only prerequisites are: Docker
 (Docker Desktop, or Docker Engine with the Compose plugin), git, curl, and
 a POSIX shell (macOS, Linux or WSL).
 
 ## How to use this repository
 
 Each completed lesson has a git tag.  The notes for each lesson are in
-`docs/lesson-NN.md`.
+`docs/lesson-NN.md`.  Read the notes on `main`, for example on GitHub.  Check
+out a tag only to get the code.  The "Run it" section of each lesson checks out
+the finished code of that lesson.  Commit or stash your own changes first.
 
 ```bash
 git clone https://github.com/codcod/sbh-bank.git && cd sbh-bank
@@ -47,10 +49,13 @@ We recommend this procedure:
 
 ## The domain
 
-- Open an account. An account has an owner and a currency. The balance starts at 0.
-- Deposit and withdraw money. The amount must be more than zero. The balance cannot go below zero.
-- Transfer money between two accounts. Both accounts must use the same currency, and the amount must be below a configured limit.
-  The transfer changes both accounts or no account.
+- Open an account.  An account has an owner and a currency.  The balance starts
+  at 0.
+- Deposit and withdraw money.  The amount must be more than zero.  The balance
+  cannot go below zero.
+- Transfer money between two accounts.  Both accounts must use the same
+  currency, and the amount must not be more than a configured limit.  The
+  transfer changes both accounts or no account.
 - Show the balance and the transaction history of an account.
 
 ## The target package structure

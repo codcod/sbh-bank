@@ -199,7 +199,7 @@ private Account load(AccountId id, String caller) {
 | Protected adapters | All adapters: REST now, and later a CLI or a message listener | Only that HTTP endpoint |
 | Test | Plain JUnit with the fake store (`accountOfADifferentUserIsNotFound`) | A Spring context with method security |
 | Reads of the account | One read, in the same transaction | Two reads: one for the check and one in the use case |
-| Spring in the application | No | No, but SpEL text in the web adapter |
+| Spring Security in the application | No | No, but SpEL text in the web adapter |
 
 The question "who can change this account" is a business rule.  For this
 reason, the check is a part of the use case.  The URL rules in the filter

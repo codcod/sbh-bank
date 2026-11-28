@@ -90,7 +90,7 @@ curl -s localhost:8080/accounts/00000000-0000-0000-0000-000000000000            
 
 ```bash
 docker compose up -d db                  # Start the database before ./mvn verify.  Lesson 7b removes this step.
-docker compose exec db psql -U bank -d bank -c 'select owner, balance, version from accounts'
+docker compose exec db psql -U bank -d bank -c 'select owner, currency, balance, version from accounts'
 docker compose exec db psql -U bank -d bank -c 'select version, description, success from flyway_schema_history'
 SPRING_JPA_SHOW_SQL=true                 # An environment variable: show each SQL statement.
 ```
@@ -107,7 +107,7 @@ docker ps -a --filter label=org.testcontainers     # Show the containers of Test
 
 ```bash
 ./mvn test -Dtest=BankApiIntegrationTests   # Run only the end-to-end tests on a random port.
-./mvn test -Dtest='*Test'                   # Run only the fast tests (32 tests, no Spring test context).
+./mvn test -Dtest='*Test'                   # Run only the fast tests (32 tests, no containers).
 ```
 
 ## Commands (lesson 9)
@@ -179,10 +179,10 @@ ALICE=$(token alice)
 | `@SpringBootApplication` | 1 | `@SpringBootConfiguration`, `@ComponentScan` (this package and its subpackages) and `@EnableAutoConfiguration` |
 | `@RestController` | 1 | A `@Controller`.  The return values of its methods become the response body |
 | `@GetMapping` | 1 | Connects an HTTP GET path to a method |
-| `@Value("${...}")` | 1 | Injects the value of one property |
 | `@SpringBootTest` | 1 | Starts the full application context in a test |
 | `@ConditionalOnClass` | 1 | The auto-configuration applies only if a class is on the classpath |
 | `@ConditionalOnMissingBean` | 1 | The auto-configuration does not apply if you define the bean |
+| `@Value("${...}")` | 2 | Injects the value of one property |
 | `@ConfigurationProperties("prefix")` | 2 | Binds all keys under a prefix to one typed object, in this course a record |
 | `@ConfigurationPropertiesScan` | 2 | Registers each `@ConfigurationProperties` class in the package tree as a bean |
 | `@DefaultValue` | 2 | Gives the value of a record component if no source sets the key |

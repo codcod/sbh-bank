@@ -68,7 +68,7 @@ All these responses have the content type `application/problem+json`.
 | --- | --- | --- |
 | Question | Is the request **complete and in the correct format**? | Is the operation **permitted**? |
 | Examples | The owner is there.  The amount is there and more than 0.  The currency is a real ISO code. | The balance is sufficient.  The currencies are the same.  The amount is in the limit. |
-| Tool | Bean Validation annotations on the request records | Code in `Money`, `Account` and `MoneyTransfer` |
+| Tool | Bean Validation annotations on the request records.  Jackson converts the currency | Code in `Money`, `Account` and `MoneyTransfer` |
 | Status | 400 | 422 |
 | When | Before the controller calls the port | In the use case |
 

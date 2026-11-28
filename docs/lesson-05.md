@@ -245,7 +245,7 @@ connects each exception to the correct status, with an RFC 9457
   business logic.
 - Response DTOs keep the API contract separate from the domain model.
   Request DTOs are records inside the controller.
-- Spring Boot converts the path variables, and Jackson converts the body.  If the
+- Spring MVC converts the path variables, and Jackson converts the body.  If the
   input is not correct, the result is a 400 before your code runs.
 - `@WebMvcTest` starts only the web layer.  `@MockitoBean` replaces the
   ports.  `MockMvcTester` gives AssertJ assertions.

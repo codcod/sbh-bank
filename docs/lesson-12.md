@@ -27,6 +27,7 @@ git checkout lesson-12
 ./mvn verify                                  # The tests run here, not in the image build.
 export BANK_JWT_SECRET=$(openssl rand -hex 32)
 docker compose up -d --build                  # The first build takes approximately 1 min.
+docker compose logs -f app                    # Wait for "Started BankApplication", then Ctrl-C.
 ```
 
 The prod profile has no `/dev/token`.  For this reason, you sign a token
@@ -86,8 +87,7 @@ jar goes into the final image:
 | Image | Size |
 | --- | --- |
 | `maven:3.9-eclipse-temurin-21` (the build stage) | 847 MB |
-| `eclipse-temurin:21-jre` (the base of the final image) | 481 MB |
-| `sbh-bank-app` | 594 MB |
+| `sbh-bank-app` (the final image) | 594 MB |
 
 The cache mount keeps `~/.m2` from one build to the next build.  It is the
 cache of BuildKit, not the `bank-m2` volume of `./mvn`.  For this reason,

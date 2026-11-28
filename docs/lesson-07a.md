@@ -37,7 +37,7 @@ The services, the controllers and the domain rules do not change.
 ```bash
 git checkout lesson-07a
 docker compose up -d db                      # The Spring tests need Postgres now. Lesson 7b removes this step.
-./mvn verify                                 # Run tests.
+./mvn verify                                 # Run the 57 tests.
 docker compose up -d app
 docker compose logs -f app                   # Wait for "Started BankApplication", then Ctrl-C.
 J='Content-Type: application/json'
