@@ -45,7 +45,7 @@ We publish the lessons one at a time.  The lessons with a link are available.
 | 9 | [Architecture tests](docs/lesson-09.md) | ArchUnit rules for the hexagonal dependency rule |
 | 10 | [Security](docs/lesson-10.md) | The filter chain, a JWT resource server, the ownership check in the use cases, tests for security |
 | 11 | [Observability](docs/lesson-11.md) | Actuator, health groups, Micrometer metrics |
-| 12 | Packaging | A layered Docker image, and the full stack in Compose |
+| 12 | [Packaging](docs/lesson-12.md) | A layered Docker image, and the full stack in Compose |
 
 ## The domain
 

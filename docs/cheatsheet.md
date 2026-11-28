@@ -141,6 +141,32 @@ curl -s -X POST localhost:8080/actuator/loggers/org.hibernate.SQL -H "$A" -H "$J
 | `management.endpoint.health.probes.enabled` | Adds the groups `liveness` and `readiness` |
 | `management.endpoint.health.group.readiness.include` | The health indicators of the readiness group, for example `readinessState, db` |
 
+## Commands (lesson 12)
+
+```bash
+export BANK_JWT_SECRET=$(openssl rand -hex 32)      # The prod profile needs it.  Without it, the application stops.
+docker compose up -d --build                        # Start db and app from the Dockerfile (prod profile).
+docker compose --profile dev up -d dev              # Start db and the Maven dev service of lessons 1 to 11.
+docker compose --profile dev down                   # Stop all services.  Without --profile dev, dev continues to run.
+docker compose exec app id                          # The result is uid=10001(bank), not root.
+docker history spring-boot-hexagonal-bank-app       # Show the four layers of the application on the JRE.
+docker compose logs app                             # Show the log lines in JSON (ECS).
+./mvn spring-boot:build-image -DskipTests           # Make the image with Buildpacks: bank:0.0.1-SNAPSHOT.
+```
+
+Sign a token without `/dev/token` (prod profile):
+
+```bash
+b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+token() {
+  h=$(printf '{"alg":"HS256"}' | b64)
+  p=$(printf '{"sub":"%s","exp":%d}' "$1" $(( $(date +%s) + 3600 )) | b64)
+  s=$(printf '%s.%s' "$h" "$p" | openssl dgst -sha256 -hmac "$BANK_JWT_SECRET" -binary | b64)
+  echo "$h.$p.$s"
+}
+ALICE=$(token alice)
+```
+
 ## Annotations
 
 | Annotation | Lesson | Function |
@@ -197,5 +223,6 @@ curl -s -X POST localhost:8080/actuator/loggers/org.hibernate.SQL -H "$A" -H "$J
 | --- | --- | --- |
 | Postgres | `localhost:${DB_PORT:-5432}` | `db:5432` |
 | Application | `localhost:${APP_PORT:-8080}` | `app:8080` |
+| Dev application (lesson 12, `dev` profile) | `localhost:${APP_PORT:-8080}` | `dev:8080` |
 
 The database name, the user and the password are all `bank`.

@@ -15,7 +15,22 @@ services:
       timeout: 3s
       retries: 10
 
+  # The packaged application: the image from the Dockerfile, with the prod profile.
   app:
+    build: .
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/bank
+      BANK_JWT_SECRET: ${BANK_JWT_SECRET:-}  # Without it, the application stops at startup.
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Dev mode from lessons 1 to 11: Maven runs the code from your folder. Start it with
+  # docker compose --profile dev up dev
+  dev:
+    profiles: [dev]
     image: maven:3.9-eclipse-temurin-21
     working_dir: /app
     command: mvn -q spring-boot:run
