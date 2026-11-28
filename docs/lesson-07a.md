@@ -1,6 +1,6 @@
 # Lesson 7a: Persistence adapter
 
-⏱ ~45 min · tag `lesson-07a` · next: Lesson 7b, Testcontainers
+⏱ ~45 min · tag `lesson-07a` · next: [Lesson 7b, Testcontainers](lesson-07b.md)
 
 ## Why this lesson
 
@@ -39,6 +39,7 @@ git checkout lesson-07a
 docker compose up -d db                      # The Spring tests need Postgres now. Lesson 7b removes this step.
 ./mvn verify                                 # Run tests.
 docker compose up -d app
+docker compose logs -f app                   # Wait for "Started BankApplication", then Ctrl-C.
 J='Content-Type: application/json'
 curl -s -X POST localhost:8080/accounts -H "$J" -d '{"owner":"alice","currency":"EUR"}'
 curl -s -X POST localhost:8080/accounts -H "$J" -d '{"owner":"bob","currency":"EUR"}'
@@ -59,6 +60,13 @@ After the restart, the account of alice is still there:
 ```
 
 This is the data in the database (`docker compose exec db psql -U bank -d bank`):
+
+```sql
+select owner, currency, balance, version from accounts;
+select t.seq, a.owner, t.type, t.amount, t.balance_after
+  from transactions t join accounts a on a.id = t.account_id
+  order by a.owner, t.seq;
+```
 
 ```text
  owner | currency | balance | version
@@ -226,8 +234,8 @@ puts a proxy around each service.  The test in `UseCaseWiringTests` changes:
 assertThat(AopUtils.isAopProxy(transfer)).isTrue();   // false in lessons 4 to 6
 ```
 
-The debug-report command from lesson 4 now finds `transaction` 29 times.  It
-finds `DataSource` 58 times.  In lesson 1, the result was 0.  These are some
+The debug-report command from lesson 4 now finds `transaction` 29 times.  In
+lesson 4, the result was 0.  It finds `DataSource` 58 times.  These are some
 of the positive matches:
 
 ```text
@@ -289,8 +297,8 @@ fi
 
 If the Compose network of this folder exists, the Maven container connects
 to it.  Then the tests use `db:5432`.  If you do not start the database, 9
-tests fail with `Connection to localhost:5432 refused`.  The 48 tests without
-Spring continue to pass.  Lesson 7b replaces this solution with
+tests fail with `Connection to localhost:5432 refused`.  The 48 tests that do
+not need a database continue to pass.  Lesson 7b replaces this solution with
 Testcontainers, which starts a temporary Postgres for each test run.
 
 ## Known problems

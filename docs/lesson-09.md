@@ -1,6 +1,6 @@
 # Lesson 9: Architecture tests
 
-⏱ ~30 min · tag `lesson-09` · next: Lesson 10, Security
+⏱ ~30 min · tag `lesson-09` · next: [Lesson 10, Security](lesson-10.md)
 
 ## Why this lesson
 
@@ -238,7 +238,7 @@ static final ArchRule onion = Architectures.onionArchitecture()
 
 This rule passes on the code of this lesson.  Without
 `withOptionalLayers(true)`, it fails with `Layer 'domain service' is
-empty`, because this project has no domain services.
+empty`, because this project has no separate package for domain services.
 
 The rule examines only the dependencies between the layers that it knows.
 It does not prohibit Spring or Jackson in the domain.  For that, you still

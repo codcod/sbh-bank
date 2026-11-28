@@ -1,6 +1,6 @@
 # Lesson 3: Domain core
 
-⏱ ~30 min · tag `lesson-03` · next: Lesson 4, Ports and use cases
+⏱ ~30 min · tag `lesson-03` · next: [Lesson 4, Ports and use cases](lesson-04.md)
 
 ## Why this lesson
 
@@ -32,7 +32,7 @@ tests), `AccountTest` (9 tests) and `MoneyTransferTest` (5 tests).
 ```bash
 git checkout lesson-03
 ./mvn verify                         # Run the 25 tests. 20 tests are for the domain.
-./mvn test -Dtest='*Test'            # Run only the plain unit tests. The Spring tests end in *Tests.
+./mvn test -Dtest='*Test'            # Run only the plain unit tests. The @SpringBootTest classes end in *Tests.
 ```
 
 This lesson has no new HTTP endpoint.  The domain does not know about HTTP.
@@ -130,11 +130,11 @@ The two types are unchecked.
 
 ### 4. Domain service: `MoneyTransfer`
 
- A money transfer has rules that use two accounts, such as the two accounts
- must be different, both must use the amount's currency, and the amount must
- not exceed the limit. None of these rules belong to a single account, so they
- should go in a domain service, a stateless class. And this is what
- `MoneyTransfer` does: it checks everything first, then changes the accounts.
+A transfer has rules for two accounts.  The two accounts must be different.
+Both accounts must use the currency of the amount.  The amount must not be
+more than the limit.  These rules do not belong to one account.  For this
+reason, they are in a domain service, a class without state.
+`MoneyTransfer` does all checks first.  Then it changes the accounts.
 
 ```java
 if (from.equals(to)) ...                   // check
@@ -290,7 +290,7 @@ them.  Use a domain service only for a rule that spans more than one entity.
 <summary>Why are the exceptions unchecked?</summary>
 
 A checked exception must be in the signature of each method between the
-domain and the controller.  Forcing the domain exceptions become part of each
+domain and the controller.  The domain exceptions then become a part of each
 port and each service.  An unchecked exception moves up without a change to
 the signatures.  Lesson 6 catches all `DomainException` subclasses in one
 location, and returns an HTTP error.
@@ -310,7 +310,7 @@ model more difficult to understand.
 <summary>Why is <code>AccountId</code> a UUID and not a number from the
 database?</summary>
 
-The domain makes a UUID itself, in `AccountId.newId()`.  And by doing so, an
+The domain makes a UUID itself, in `AccountId.newId()`.  In this way, an
 account has its id before the database saves it.  With a number from a database
 sequence, a new `Account` has no id until it is saved.  Then `equals` on the id
 does not work for new accounts.  A UUID also does not show how many accounts

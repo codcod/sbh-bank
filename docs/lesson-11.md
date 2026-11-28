@@ -1,6 +1,6 @@
 # Lesson 11: Observability
 
-⏱ ~30 min · tag `lesson-11` · next: Lesson 12, Packaging
+⏱ ~30 min · tag `lesson-11` · next: [Lesson 12, Packaging](lesson-12.md)
 
 ## Why this lesson
 
@@ -30,6 +30,7 @@ give incorrect numbers.
 git checkout lesson-11
 ./mvn verify                          # Run all tests (approximately 20 s).
 docker compose up -d                  # Start the application with the dev profile.
+docker compose logs -f app            # Wait for "Started BankApplication", then Ctrl-C.
 ```
 
 The health endpoint is public.  Info and metrics need a token:
@@ -163,7 +164,7 @@ these lines are sufficient.
 
 `failOnNoGitDirectory=false` is necessary for a copy without `.git`, for
 example a ZIP download or the Docker build of lesson 12.  Such a copy
-builds, but `/actuator/info` has no `git` section.
+builds, but `/actuator/info` shows an empty `"git":{}` section.
 
 ### 4. The HTTP metrics are already available
 

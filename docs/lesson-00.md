@@ -27,8 +27,9 @@ docker compose exec db psql -U bank -d bank -c 'select version();'
 docker compose down            # Stop Postgres. The data stays in the pgdata volume.
 ```
 
-The `psql` command shows `PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on
-aarch64-unknown-linux-gnu`.
+The `psql` command shows, for example, `PostgreSQL 18.6 (Debian
+18.6-1.pgdg13+2) on aarch64-unknown-linux-gnu`.  Intel computers show
+`x86_64` instead of `aarch64`.
 
 ## Key ideas
 
@@ -77,7 +78,8 @@ healthcheck:
   `DB_PORT` to a free port.
 - **Linux only.** The container creates files in `target/` as the root user.
   To remove these files, use `sudo rm -rf target`.  Alternatively, run Docker
-  in rootless mode.  This problem does not occur on macOS or on Windows (WSL).
+  in rootless mode.  This problem does not occur with Docker Desktop on macOS
+  or Windows.
 - **IDE code completion.**  Code completion in an IDE needs a JDK on your
   computer.  This JDK is optional.  You can do all lessons with any text
   editor.

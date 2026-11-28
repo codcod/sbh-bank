@@ -123,7 +123,7 @@
                 <groupId>io.github.git-commit-id</groupId>
                 <artifactId>git-commit-id-maven-plugin</artifactId>
                 <configuration>
-                    <!-- A copy without .git, such as a ZIP download, still builds. It then has no "git" in /actuator/info. -->
+                    <!-- A copy without .git, such as a ZIP download, still builds. It then shows an empty "git" in /actuator/info. -->
                     <failOnNoGitDirectory>false</failOnNoGitDirectory>
                 </configuration>
             </plugin>

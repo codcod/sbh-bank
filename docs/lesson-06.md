@@ -1,6 +1,6 @@
 # Lesson 6: Validation and error handling
 
-⏱ ~30 min · tag `lesson-06` · next: Lesson 7a, Persistence adapter
+⏱ ~30 min · tag `lesson-06` · next: [Lesson 7a, Persistence adapter](lesson-07a.md)
 
 ## Why this lesson
 
@@ -30,6 +30,7 @@ git checkout lesson-06
 ./mvn verify                                 # Run the 53 tests.
 ./mvn test -Dtest=ApiErrorTests              # Run only the 9 error tests.
 docker compose up -d app
+docker compose logs -f app                   # Wait for "Started BankApplication", then Ctrl-C.
 J='Content-Type: application/json'
 curl -s -w '\n%{http_code} %{content_type}\n' -X POST localhost:8080/accounts -H "$J" -d '{}'
 docker compose down
@@ -66,10 +67,14 @@ All these responses have the content type `application/problem+json`.
 | | Edge (web adapter) | Domain |
 | --- | --- | --- |
 | Question | Is the request **complete and in the correct format**? | Is the operation **permitted**? |
-| Examples | The owner is there.  The amount is there and more than 0.  The currency is a real ISO code. | The balance is sufficient.  The currencies are the same.  The amount is in the limit.  The scale is correct for the currency. |
+| Examples | The owner is there.  The amount is there and more than 0.  The currency is a real ISO code. | The balance is sufficient.  The currencies are the same.  The amount is in the limit. |
 | Tool | Bean Validation annotations on the request records | Code in `Money`, `Account` and `MoneyTransfer` |
 | Status | 400 | 422 |
 | When | Before the controller calls the port | In the use case |
+
+The domain also finds some incorrect input, for example a wrong scale for the
+currency.  It throws `IllegalArgumentException`, and the status is 400
+(key idea 4).
 
 Some rules are in the two locations.  `@Positive` on `amount` repeats the
 domain rule "the amount must be positive".  But it gives an error message for
@@ -161,8 +166,8 @@ The domain throws `InsufficientFundsException`, and it does not know the
 status 422.  A messaging adapter can change the same exception into
 a different reply.
 
-**The two application exceptions have no shared base class.**  One annotation
-can list the two classes:
+**`DomainException` and `UnsupportedCurrencyException` have no shared base
+class.**  One annotation can list the two classes:
 `@ExceptionHandler({DomainException.class, UnsupportedCurrencyException.class})`.
 Add a base class when the list becomes long.
 
@@ -270,8 +275,6 @@ The test pyramid has two new fast classes:
   The response has no `errors` list, because Jackson fails before the
   validation starts.  If clients need the field name, override
   `handleHttpMessageNotReadable`.
-- **Without `@Valid`, the annotations do nothing.**  No warning occurs.  Only
-  a test finds the problem.
 
 ## Try it yourself
 

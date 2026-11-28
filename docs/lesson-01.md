@@ -159,7 +159,7 @@ Lesson 12 puts the jar into a Docker image.
 - **Test starters.**  Each technology has its own test starter, for example
   `spring-boot-starter-webmvc-test`.
 - **Mockito warnings.**  `./mvn verify` shows warnings about "self-attaching"
-  and "loaded dynamically".  You can ignore them at this time.
+  and "loaded dynamically".  You can ignore them.
 
 ## Try it yourself
 

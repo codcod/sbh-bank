@@ -1,6 +1,6 @@
 # Lesson 2: Configuration
 
-⏱ ~30 min · tag `lesson-02` · next: Lesson 3, Domain core
+⏱ ~30 min · tag `lesson-02` · next: [Lesson 3, Domain core](lesson-03.md)
 
 ## Why this lesson
 
@@ -49,6 +49,7 @@ public record BankProperties(Transfer transfer, List<Currency> supportedCurrenci
 git checkout lesson-02
 ./mvn verify                   # Run the 5 tests.
 docker compose up -d           # Start db and app. The app uses the dev profile.
+docker compose logs -f app     # Wait for "Started BankApplication", then Ctrl-C.
 curl localhost:8080/config     # The output is: {"transfer":{"maxAmount":1000000},"supportedCurrencies":["EUR","USD"]}
 docker compose down
 ```
@@ -229,10 +230,10 @@ know about a YAML file.
 
 ## Summary
 
-- Setting `@ConfigurationProperties` on a record gives you typed configuration
-  in one bean.  Spring Boot examines it at startup.
-- SpringBoot loads a profile file after `application.yml`.  If the profile file
-  does not set a key, the default value is used.
+- `@ConfigurationProperties` on a record gives typed configuration in one
+  bean.  Spring Boot examines it at startup.
+- Spring Boot loads a profile file after `application.yml`.  If the profile
+  file does not set a key, the default value is used.
 - The sequence of the sources is: YAML, profile YAML, environment variables,
   command line.  The last source has priority.  Containers use environment
   variables.

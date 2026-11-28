@@ -1,6 +1,6 @@
 # Lesson 10: Security
 
-⏱ ~30 min · tag `lesson-10` · next: Lesson 11, Observability
+⏱ ~30 min · tag `lesson-10` · next: [Lesson 11, Observability](lesson-11.md)
 
 ## Why this lesson
 
@@ -31,6 +31,7 @@ and in the `dev` profile the application issues the tokens itself.
 git checkout lesson-10
 ./mvn verify                          # Run all tests (approximately 20 s).
 docker compose up -d                  # Start the application with the dev profile.
+docker compose logs -f app            # Wait for "Started BankApplication", then Ctrl-C.
 ```
 
 Send a request without a token:
@@ -174,8 +175,9 @@ ResponseEntity<AccountResponse> open(@Valid @RequestBody OpenAccountRequest requ
     AccountId id = openAccount.open(new OpenAccountUseCase.Command(user.getName(), request.currency()));
 ```
 
-`Principal` is a part of the Servlet API.  For a JWT, `getName()` gives the
-`sub` claim.  `@AuthenticationPrincipal Jwt jwt` gives all claims, but then
+`Principal` is `java.security.Principal` from Java SE.  Spring MVC gets it
+from `HttpServletRequest.getUserPrincipal()`.  For a JWT, `getName()` gives
+the `sub` claim.  `@AuthenticationPrincipal Jwt jwt` gives all claims, but then
 the controller depends on Spring Security.
 
 The controller gives the user to each command as `caller`.  The application

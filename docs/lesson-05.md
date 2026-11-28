@@ -1,6 +1,6 @@
 # Lesson 5: Web adapter
 
-⏱ ~30 min · tag `lesson-05` · next: Lesson 6, Validation and error handling
+⏱ ~30 min · tag `lesson-05` · next: [Lesson 6, Validation and error handling](lesson-06.md)
 
 ## Why this lesson
 
@@ -37,6 +37,7 @@ This is the API:
 git checkout lesson-05
 ./mvn verify                                 # Run the 41 tests.
 docker compose up -d app                     # The data is in memory. A restart removes it.
+docker compose logs -f app                   # Wait for "Started BankApplication", then Ctrl-C.
 J='Content-Type: application/json'
 curl -si -X POST localhost:8080/accounts -H "$J" -d '{"owner":"alice","currency":"EUR"}'   # 201 and Location
 curl -s  -X POST localhost:8080/accounts -H "$J" -d '{"owner":"bob","currency":"EUR"}'
@@ -110,7 +111,8 @@ own files, because only the web adapter needs them.
 - Jackson 3 makes records directly from JSON.  A record needs no setters and
   no default constructor.
 - Jackson 3 writes an `Instant` as an ISO-8601 text, for example
-  `"2026-11-01T10:00:00Z"`.  By default, Jackson 2 wrote a number.
+  `"2026-11-01T10:00:00Z"`.  Plain Jackson 2 wrote a number.  Spring Boot 3
+  changed that setting.  Jackson 3 writes text by default.
 - A `BigDecimal` keeps its scale in the JSON: `"balance":100.00`.  A test
   examines the raw text of the body to prove this.
 

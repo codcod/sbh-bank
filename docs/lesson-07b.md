@@ -1,6 +1,6 @@
 # Lesson 7b: Testcontainers
 
-⏱ ~30 min · tag `lesson-07b` · next: Lesson 8, Integration tests
+⏱ ~30 min · tag `lesson-07b` · next: [Lesson 8, Integration tests](lesson-08.md)
 
 ## Why this lesson
 

@@ -1,6 +1,6 @@
 # Lesson 4: Ports and use cases
 
-⏱ ~30 min · tag `lesson-04` · next: Lesson 5, Web adapter
+⏱ ~30 min · tag `lesson-04` · next: [Lesson 5, Web adapter](lesson-05.md)
 
 ## Why this lesson
 

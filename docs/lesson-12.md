@@ -87,7 +87,7 @@ jar goes into the final image:
 | --- | --- |
 | `maven:3.9-eclipse-temurin-21` (the build stage) | 847 MB |
 | `eclipse-temurin:21-jre` (the base of the final image) | 481 MB |
-| `spring-boot-hexagonal-bank-app` | 594 MB.  The application adds approximately 62 MB to the JRE |
+| `sbh-bank-app` | 594 MB |
 
 The cache mount keeps `~/.m2` from one build to the next build.  It is the
 cache of BuildKit, not the `bank-m2` volume of `./mvn`.  For this reason,
@@ -108,7 +108,7 @@ COPY --from=build /build/extracted/application/ ./
 Change one class, and build again.  Only the last layer is new:
 
 ```bash
-docker history spring-boot-hexagonal-bank-app --format '{{.CreatedSince}}\t{{.Size}}\t{{.CreatedBy}}' | sed -n 5,8p
+docker history sbh-bank-app --format '{{.CreatedSince}}\t{{.Size}}\t{{.CreatedBy}}' | sed -n 5,8p
 ```
 
 ```text
@@ -118,6 +118,7 @@ About a minute ago      696kB   COPY /build/extracted/spring-boot-loader/ ./…
 About a minute ago      61.3MB  COPY /build/extracted/dependencies/ ./ # bui…
 ```
 
+The four layers of the application add approximately 62 MB to the JRE.
 After a code change, a push or a pull moves 397 kB, not 62 MB.  With one
 `COPY app.jar`, each change makes a new layer of 62 MB.
 
@@ -173,8 +174,15 @@ Binding to target com.example.bank.adapter.in.web.JwtProperties failed:
     Property: bank.jwt.secret
     Value: ""
     Origin: System Environment Property "BANK_JWT_SECRET"
+    Reason: size must be between 32 and 2147483647
+
+    Property: bank.jwt.secret
+    Value: ""
+    Origin: System Environment Property "BANK_JWT_SECRET"
     Reason: must not be blank
 ```
+
+An empty value breaks two rules: `@NotBlank` and `@Size(min = 32)`.
 
 This is the `@Validated` record of lesson 10.  A missing secret stops the
 application at startup.  It does not give a 401 for each request later.
@@ -197,12 +205,10 @@ dev:
 A service with `profiles` starts only if you name the profile.  The two
 services use `APP_PORT`, so start only one of them.
 
-### 6. A JWT has three parts in base64url
+### 6. A token with a different secret gives 401
 
-The `token` function does the same work as `/dev/token`.  It makes a
-header, the claims, and an HMAC-SHA256 of the two parts with the shared
-secret.  The resource server examines the signature and `exp`.  A token
-with a different secret gives 401:
+The `token` function does the same work as `/dev/token` (lesson 10, key
+idea 2):
 
 ```bash
 curl -s -o /dev/null -w '%{http_code}\n' localhost:8080/accounts/<alice> \
@@ -342,10 +348,9 @@ Here, the stop took 0.2 s.  With the shell form (`ENTRYPOINT java ...`),
 waits 10 s and stops the process with `SIGKILL`.  The active requests and
 the open transactions are lost.
 
-Since Spring Boot 3.4, graceful shutdown is the default.  The default
-timeout is 30 s (`spring.lifecycle.timeout-per-shutdown-phase`).  Kubernetes
-waits 30 s by default before `SIGKILL`.  Keep the timeout of Spring Boot
-shorter than the timeout of the platform.
+The default timeout is 30 s (`spring.lifecycle.timeout-per-shutdown-phase`).
+Kubernetes waits 30 s by default before `SIGKILL`.  Keep the timeout of
+Spring Boot shorter than the timeout of the platform.
 </details>
 
 <details>

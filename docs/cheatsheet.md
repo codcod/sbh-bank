@@ -3,6 +3,11 @@
 This page contains the commands and annotations from all lessons.  Each lesson
 adds to this page.
 
+The commands of lessons 1 to 11 are correct at their tags.  From lesson 12,
+`app` is the prod image.  It has no `mvn`, and it needs `BANK_JWT_SECRET`.  On
+`main`, use `docker compose --profile dev ... dev` instead of `... app`, for
+example `docker compose --profile dev up dev`.
+
 ## Commands (lesson 0)
 
 ```bash
@@ -47,7 +52,7 @@ environment variable for `bank.transfer.max-amount` is
 ```bash
 ./mvn test -Dtest=MoneyTransferTest      # Run one test class.
 ./mvn test -Dtest='MoneyTest#arithmetic' # Run one test method.
-./mvn test -Dtest='*Test'                # Run only the plain unit tests. The Spring tests end in *Tests.
+./mvn test -Dtest='*Test'                # Run only the plain unit tests. The @SpringBootTest classes end in *Tests.
 ```
 
 ## Commands (lesson 4)
@@ -102,7 +107,7 @@ docker ps -a --filter label=org.testcontainers     # Show the containers of Test
 
 ```bash
 ./mvn test -Dtest=BankApiIntegrationTests   # Run only the end-to-end tests on a random port.
-./mvn test -Dtest='*Test'                   # Run only the fast tests without Spring (32 tests, no containers).
+./mvn test -Dtest='*Test'                   # Run only the fast tests (32 tests, no Spring test context).
 ```
 
 ## Commands (lesson 9)
@@ -149,7 +154,7 @@ docker compose up -d --build                        # Start db and app from the 
 docker compose --profile dev up -d dev              # Start db and the Maven dev service of lessons 1 to 11.
 docker compose --profile dev down                   # Stop all services.  Without --profile dev, dev continues to run.
 docker compose exec app id                          # The result is uid=10001(bank), not root.
-docker history spring-boot-hexagonal-bank-app       # Show the four layers of the application on the JRE.
+docker history sbh-bank-app                         # Show the four layers of the application on the JRE.
 docker compose logs app                             # Show the log lines in JSON (ECS).
 ./mvn spring-boot:build-image -DskipTests           # Make the image with Buildpacks: bank:0.0.1-SNAPSHOT.
 ```

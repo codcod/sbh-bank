@@ -1,6 +1,6 @@
 # Lesson 8: Integration tests
 
-⏱ ~30 min · tag `lesson-08` · next: Lesson 9, Architecture tests
+⏱ ~30 min · tag `lesson-08` · next: [Lesson 9, Architecture tests](lesson-09.md)
 
 ## Why this lesson
 
@@ -189,7 +189,8 @@ milliseconds.  The tests at the top examine that the parts work together.
 They also find the problems that occur only with a real server, real threads
 and a real database, such as the deadlock.
 
-The class names help.  The classes that start Spring end with `Tests`.  The
+The class names help.  The classes with a Spring test annotation
+(`@SpringBootTest`, `@WebMvcTest`, `@DataJpaTest`) end with `Tests`.  The
 other classes end with `Test`.  `./mvn test -Dtest='*Test'` runs only the
 fast tests: 32 tests, no containers, approximately 2 s.
 
@@ -204,8 +205,7 @@ fast tests: 32 tests, no containers, approximately 2 s.
 - **A 409 is the usual response when many requests change the same
   account.**  The application rejected 34 of 40 transfers.  A real client
   must send the request again.  The server does not do this.
-- **Examine rules, not numbers.**  The number of done transfers depends on
-  the speed of the threads.  A test that expects exactly 6 fails at random.
+
 - **A deadlock costs 1 s.**  Postgres waits for `deadlock_timeout` before it
   looks for deadlocks.  The failed test took 11 s.  When the tests pass, the
   full class takes approximately 2 s.
