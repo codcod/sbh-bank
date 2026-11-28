@@ -119,6 +119,28 @@ curl -s localhost:8080/accounts/<id> -H "Authorization: Bearer $T"
 echo "$T" | cut -d. -f2 | tr '_-' '/+' | base64 -d          # Show the claims.  If base64 gives an error, add "=".
 ```
 
+## Commands (lesson 11)
+
+```bash
+curl -s localhost:8080/actuator/health/liveness             # Is the process alive?  It is public, without a token.
+curl -s localhost:8080/actuator/health/readiness            # Can it accept traffic?  It includes the database.
+A="Authorization: Bearer $T"
+curl -s localhost:8080/actuator -H "$A"                     # Show the links to all exposed endpoints.
+curl -s localhost:8080/actuator/info -H "$A"                # Show the build and the git commit.
+curl -s localhost:8080/actuator/metrics -H "$A"             # Show the names of all metrics.
+curl -s localhost:8080/actuator/metrics/bank.transfers -H "$A"
+curl -s 'localhost:8080/actuator/metrics/http.server.requests?tag=uri:/transfers&tag=status:422' -H "$A"
+curl -s -X POST localhost:8080/actuator/loggers/org.hibernate.SQL -H "$A" -H "$J" -d '{"configuredLevel":"DEBUG"}'
+                                                            # Change a log level while the application runs (dev only).
+```
+
+| Property | Function |
+| --- | --- |
+| `management.endpoints.web.exposure.include` | The endpoints that exist over HTTP.  The filter chain controls who can call them |
+| `management.endpoint.health.show-details` | `never`, `when-authorized` or `always`: who sees the components |
+| `management.endpoint.health.probes.enabled` | Adds the groups `liveness` and `readiness` |
+| `management.endpoint.health.group.readiness.include` | The health indicators of the readiness group, for example `readinessState, db` |
+
 ## Annotations
 
 | Annotation | Lesson | Function |
@@ -167,6 +189,7 @@ echo "$T" | cut -d. -f2 | tr '_-' '/+' | base64 -d          # Show the claims.  
 | `@EnableConfigurationProperties(X.class)` | 10 | Registers one `@ConfigurationProperties` class.  It also works in a slice test that imports the configuration |
 | `@Profile("dev")` | 10 | The bean exists only if the profile is active |
 | `jwt()` (`spring-security-test`) | 10 | MockMvc: the request comes from an authenticated JWT user.  There is no signature, no decoder and no CSRF check |
+| `@TransactionalEventListener` | 11 | Receives an event after the commit of the transaction of the publisher.  After a rollback, it does not receive the event |
 
 ## Ports
 

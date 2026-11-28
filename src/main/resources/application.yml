@@ -16,6 +16,20 @@ spring:
       # accounts in the same order, so one waits for the other instead of a deadlock.
       hibernate.order_updates: true
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics   # Only health is public. SecurityConfig asks a token for the others.
+  endpoint:
+    health:
+      show-details: when-authorized       # The components (db, diskSpace...) only for a request with a token.
+      probes:
+        enabled: true                     # /actuator/health/liveness and /readiness. Boot sets it on Kubernetes only.
+      group:
+        readiness:
+          include: readinessState, db     # Without the database, take no traffic. Liveness stays without db.
+
 bank:
   transfer:
     max-amount: 10000

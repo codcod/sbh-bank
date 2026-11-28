@@ -29,6 +29,8 @@ class SecurityConfig {
         return http
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers(HttpMethod.POST, "/dev/token").permitAll() // 404 outside the dev profile
+                        // A load balancer or Kubernetes asks for the health without a token. The details need one.
+                        .requestMatchers(HttpMethod.GET, "/actuator/health", "/actuator/health/**").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(server -> server.jwt(Customizer.withDefaults()))
                 // No HTTP session: each request brings its token again.

@@ -44,7 +44,7 @@ We publish the lessons one at a time.  The lessons with a link are available.
 | 8 | [Integration tests](docs/lesson-08.md) | `@SpringBootTest` from end to end, a test for concurrent transfers |
 | 9 | [Architecture tests](docs/lesson-09.md) | ArchUnit rules for the hexagonal dependency rule |
 | 10 | [Security](docs/lesson-10.md) | The filter chain, a JWT resource server, the ownership check in the use cases, tests for security |
-| 11 | Observability | Actuator, health groups, Micrometer metrics |
+| 11 | [Observability](docs/lesson-11.md) | Actuator, health groups, Micrometer metrics |
 | 12 | Packaging | A layered Docker image, and the full stack in Compose |
 
 ## The domain
@@ -67,7 +67,8 @@ com.example.bank
 │   └── service/           # the use case implementations
 └── adapter/
     ├── in/web/            # REST controllers, DTOs, error mapping
-    └── out/persistence/   # JPA entities, repositories, mappers
+    ├── out/persistence/   # JPA entities, repositories, mappers
+    └── out/metrics/       # Micrometer metrics from application events
 ```
 
 The dependencies point inward: `adapter → application → domain`.  They never

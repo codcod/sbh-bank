@@ -30,6 +30,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
         </dependency>
+        <!-- Actuator: /actuator/health, /actuator/info and /actuator/metrics. It also brings Micrometer. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
         <!-- JPA with Hibernate. It also brings spring-tx and a TransactionManager. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -101,9 +106,26 @@
 
     <build>
         <plugins>
+            <!-- build-info writes META-INF/build-info.properties. /actuator/info shows it in "build". -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>build-info</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Writes git.properties (branch, commit, time). /actuator/info shows it in "git". Boot manages the version. -->
+            <plugin>
+                <groupId>io.github.git-commit-id</groupId>
+                <artifactId>git-commit-id-maven-plugin</artifactId>
+                <configuration>
+                    <!-- A copy without .git, such as a ZIP download, still builds. It then has no "git" in /actuator/info. -->
+                    <failOnNoGitDirectory>false</failOnNoGitDirectory>
+                </configuration>
             </plugin>
             <!-- Writes META-INF/spring-configuration-metadata.json for IDE autocompletion of bank.* -->
             <plugin>

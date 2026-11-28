@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
 import java.util.Currency;
 import java.util.List;
 
@@ -14,6 +15,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import com.example.bank.application.AccountNotFoundException;
+import com.example.bank.application.TransferCompleted;
 import com.example.bank.application.port.in.TransferMoneyUseCase.Command;
 import com.example.bank.config.BankProperties;
 import com.example.bank.domain.Account;
@@ -29,7 +31,9 @@ class TransferMoneyServiceTest {
     FakeAccountStore store = new FakeAccountStore();
     // A low limit of 100 EUR proves that the service uses the configured value.
     BankProperties props = new BankProperties(new BankProperties.Transfer(new BigDecimal("100")), List.of(EUR));
-    TransferMoneyService service = new TransferMoneyService(store, store, props, Clock.fixed(NOW, ZoneOffset.UTC));
+    // ApplicationEventPublisher has one abstract method, so a list can collect the published events.
+    List<Object> events = new ArrayList<>();
+    TransferMoneyService service = new TransferMoneyService(store, store, props, Clock.fixed(NOW, ZoneOffset.UTC), events::add);
 
     Account alice;
     Account bob;
@@ -48,6 +52,7 @@ class TransferMoneyServiceTest {
         assertThat(store.saved).containsExactly(alice.id(), bob.id());
         assertThat(alice.balance()).isEqualTo(Money.of("440", "EUR"));
         assertThat(bob.balance()).isEqualTo(Money.of("60", "EUR"));
+        assertThat(events).containsExactly(new TransferCompleted(alice.id(), bob.id(), Money.of("60", "EUR")));
     }
 
     @Test
@@ -57,6 +62,7 @@ class TransferMoneyServiceTest {
                 .hasMessageContaining("100.00 EUR");
 
         assertThat(store.saved).isEmpty();
+        assertThat(events).isEmpty();
     }
 
     @Test
