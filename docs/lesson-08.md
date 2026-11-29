@@ -162,7 +162,8 @@ reason, the second transaction waits, and no deadlock occurs.  When the first
 transaction commits, the condition `where version = ?` of the second
 transaction finds 0 rows.  The result is an
 `OptimisticLockingFailureException`, which is a 409.  We ran the test
-three times, and no deadlock occurred.  Each run gave `6 done, 34 conflicts`.
+six times, and no deadlock occurred.  Each run gave approximately `6 done,
+34 conflicts`.
 
 ### 5. The function of each protection
 
@@ -289,12 +290,13 @@ this is satisfactory, because a failed attempt changed nothing.
 <details>
 <summary>How does pessimistic locking prevent the deadlock?</summary>
 
-With `SELECT ... FOR UPDATE`, the transaction locks the rows when it reads
-them.  The other transaction waits before it reads, so no 409 occurs.  But
-a deadlock can occur in the same way, if two transactions lock the two
-accounts in opposite sequence.  The solution is the same: lock the accounts
-in a fixed sequence, for example by ID.  The service must then load the two
-accounts in that sequence, not in the sequence `from`, `to`.
+Lesson 7a explains pessimistic locking.  With `SELECT ... FOR UPDATE`, the
+transaction locks the rows when it reads them.  The other transaction waits
+before it reads, so no 409 occurs.  But a deadlock can occur in the same
+way, if two transactions lock the two accounts in opposite sequence.  The
+solution is the same: lock the accounts in a fixed sequence, for example by
+ID.  The service must then load the two accounts in that sequence, not in
+the sequence `from`, `to`.
 </details>
 
 <details>

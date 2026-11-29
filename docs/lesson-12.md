@@ -89,6 +89,12 @@ jar goes into the final image:
 | `maven:3.9-eclipse-temurin-21` (the build stage) | 847 MB |
 | `sbh-bank-app` (the final image) | 594 MB |
 
+These sizes come from Docker Desktop.  It counts the compressed layers and the
+extracted layers, so the sizes are larger than the sum of the layers below.
+Docker Engine on Linux shows smaller sizes.  Compose names the image
+`<folder>-app`.  If your folder is not `sbh-bank`, use your folder name in the
+commands below.
+
 The cache mount keeps `~/.m2` from one build to the next build.  It is the
 cache of BuildKit, not the `bank-m2` volume of `./mvn`.  For this reason,
 the first build downloads all dependencies again.
@@ -395,4 +401,5 @@ configuration.
   Old Dockerfiles stop with `ClassNotFoundException`.
 - Since Spring Boot 3.4, graceful shutdown is the default.  Before 3.4,
   you set `server.shutdown=graceful` yourself.
+
 </details>

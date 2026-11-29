@@ -18,7 +18,7 @@ and in the `dev` profile the application issues the tokens itself.
 | `pom.xml` | `+ spring-boot-starter-security-oauth2-resource-server`, `+ ...-resource-server-test` (test scope) |
 | `application.yml`, `application-prod.yml` | `bank.jwt.secret`: a secret for dev and tests, and `${BANK_JWT_SECRET}` for prod |
 | `adapter/in/web/SecurityConfig.java` | **New**: the `SecurityFilterChain` (stateless, JWT) and a `JwtDecoder` with the HMAC key |
-| `adapter/in/web/JwtProperties.java` | **New**: the secret, with validation.  It has at least 32 characters |
+| `adapter/in/web/JwtProperties.java` | **New**: the secret, with validation.  It has at least 32 characters.  It is in the web adapter, not in `config`, because only the security of the web adapter uses it |
 | `adapter/in/web/DevTokenController.java` | **New**, `@Profile("dev")`: `POST /dev/token?sub=alice` |
 | `AccountController`, `TransferController` | The user comes from the token (`Principal`).  The body has no `owner` |
 | `application/port/in/*` | `+ caller` in the commands and in `GetAccountQuery` |
@@ -29,7 +29,7 @@ and in the `dev` profile the application issues the tokens itself.
 
 ```bash
 git checkout lesson-10
-./mvn verify                          # Run all tests (approximately 20 s).
+./mvn verify                          # Run the 71 tests (approximately 20 s).
 docker compose up -d                  # Start the application with the dev profile.
 docker compose logs -f app            # Wait for "Started BankApplication", then Ctrl-C.
 ```
@@ -59,6 +59,8 @@ curl -s -X POST localhost:8080/accounts/<alice>/deposits -H "Authorization: Bear
 curl -s -X POST localhost:8080/transfers -H "Authorization: Bearer $ALICE" -H "$J" -w '%{http_code}\n' \
   -d '{"from":"<alice>","to":"<bob>","amount":40,"currency":"EUR"}'
 ```
+
+The deposit and the transfer give this output:
 
 ```text
 {"id":"819810bf-1e74-428f-b1a8-ba799cf227a7","owner":"alice","currency":"EUR","balance":100.00,"transactions":[...]}
@@ -398,4 +400,5 @@ The 401 answer refers to this URL in `resource_metadata`.
   `NimbusJwtEncoder.withSecretKey(...)`.
 - The `and()` methods of the `HttpSecurity` DSL do not exist any more.  Use
   the lambda form, as in this lesson.
+
 </details>

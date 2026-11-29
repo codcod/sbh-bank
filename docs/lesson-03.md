@@ -82,7 +82,7 @@ same value.  `Money` follows these rules:
   ```java
   public Money {
       if (amount.signum() < 0) throw new IllegalArgumentException(...);
-      amount = amount.setScale(currency.getDefaultFractionDigits(), RoundingMode.UNNECESSARY);
+      amount = amount.setScale(Math.max(0, currency.getDefaultFractionDigits()), RoundingMode.UNNECESSARY);
   }
   ```
 

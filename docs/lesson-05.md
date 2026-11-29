@@ -111,8 +111,7 @@ own files, because only the web adapter needs them.
 - Jackson 3 makes records directly from JSON.  A record needs no setters and
   no default constructor.
 - Jackson 3 writes an `Instant` as an ISO-8601 text, for example
-  `"2026-11-01T10:00:00Z"`.  Plain Jackson 2 wrote a number.  Spring Boot 3
-  changed that setting.  Jackson 3 writes text by default.
+  `"2026-11-01T10:00:00Z"`.  The Going deeper section explains why.
 - A `BigDecimal` keeps its scale in the JSON: `"balance":100.00`.  A test
   examines the raw text of the body to prove this.
 
@@ -174,6 +173,7 @@ This table shows the test pyramid at this time.  The times come from
 | Application | Plain JUnit with fakes | 8 | approximately 0.01 s |
 | Web adapter | `@WebMvcTest` slice | 6 | 0.5 to 0.8 s for each class |
 | Connections | `@SpringBootTest` | 2 | approximately 1.8 s |
+| Configuration and startup | `@SpringBootTest` | 5 | 0.01 to 0.3 s for each class |
 
 ### 6. The error responses are not correct yet
 

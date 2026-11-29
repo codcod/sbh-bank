@@ -4,8 +4,8 @@ This course is a practical refresher for developers who know core Spring.  You
 build one small, realistic service for bank accounts and transfers.  Each
 lesson adds one idea to the previous lesson.  Everything happens in Docker.
 You do not have to install Java or Maven.  The only prerequisites are: Docker
-(Docker Desktop, or Docker Engine with the Compose plugin), git, curl, and
-a POSIX shell (macOS, Linux or WSL).
+(Docker Desktop, or Docker Engine with the Compose plugin), git, curl, openssl
+(lesson 12), and a POSIX shell (macOS, Linux or WSL).
 
 ## How to use this repository
 
@@ -62,7 +62,7 @@ We recommend this procedure:
 
 ```text
 com.example.bank
-├── config/                # @ConfigurationProperties
+├── config/                # BankProperties: the bank.* settings
 ├── domain/                # Account, Money, MoneyTransfer: pure Java
 ├── application/
 │   ├── port/in/           # the use cases that the outside world can call

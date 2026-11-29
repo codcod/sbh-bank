@@ -28,7 +28,7 @@ give incorrect numbers.
 
 ```bash
 git checkout lesson-11
-./mvn verify                          # Run all tests (approximately 20 s).
+./mvn verify                          # Run the 72 tests (approximately 20 s).
 docker compose up -d                  # Start the application with the dev profile.
 docker compose logs -f app            # Wait for "Started BankApplication", then Ctrl-C.
 ```
@@ -57,6 +57,9 @@ curl -s localhost:8080/actuator/info -H "$A"
 ```text
 {"git":{"branch":"main","commit":{"id":"937237b","time":"2026-11-25T12:03:26Z"}},"build":{"artifact":"bank","name":"bank","time":"2026-11-25T12:09:18.771Z","version":"0.0.1-SNAPSHOT","group":"com.example"}}
 ```
+
+Your values are different.  The tag `lesson-11` is a different commit, and
+a checked-out tag has no branch.
 
 Do these steps with the commands from lesson 10:
 
@@ -378,4 +381,5 @@ only one service, so a trace adds little here.
 - Since Spring Boot 3.4, `management.endpoint.<id>.access` (`none`,
   `read-only`, `unrestricted`) controls an endpoint.  It replaces
   `management.endpoint.<id>.enabled`.
+
 </details>
