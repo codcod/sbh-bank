@@ -95,6 +95,8 @@ dependency:tree -Dscope=compile` shows the dependencies of one starter:
 
 In Boot 4, each technology has its own auto-configuration module, for example
 `spring-boot-tomcat` and `spring-boot-jackson`.  Each starter adds its module.
+Each technology also has its own test starter, for example
+`spring-boot-starter-webmvc-test`.
 
 ### 3. `@SpringBootApplication` contains three annotations
 
@@ -156,8 +158,6 @@ Lesson 12 puts the jar into a Docker image.
 - **`external volume "bank-m2" not found`.**  Run `./mvn -v` one time before
   you start Compose.  This command makes the cache volume.  Compose does not
   make the volume, because the volume is `external`.
-- **Test starters.**  Each technology has its own test starter, for example
-  `spring-boot-starter-webmvc-test`.
 - **Mockito warnings.**  `./mvn verify` shows warnings about "self-attaching"
   and "loaded dynamically".  You can ignore them.
 

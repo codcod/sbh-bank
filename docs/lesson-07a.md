@@ -343,8 +343,9 @@ Testcontainers, which starts a temporary Postgres for each test run.
    what would the database of a different developer look like?</details>
 3. In `AccountEntity`, remove `@Version` and write
    `private Long version = 0L;`.  Run
-   `./mvn test -Dtest=AccountPersistenceAdapterTests`.  The stale write still
-   fails.  Which constraint stopped it?
+   `./mvn test -Dtest=AccountPersistenceAdapterTests`.  The database still
+   rejects the stale write, but with a different exception.  Which constraint
+   stopped it?
    <details><summary>Hint</summary>Read the part <code>but was:</code> of
    the failure.  The two transactions added a line to the history with the
    same <code>seq</code>.  Does this protection also work for a change that

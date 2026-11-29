@@ -169,7 +169,7 @@ This table shows the test pyramid at this time.  The times come from
 
 | Layer | Type | Tests | Time |
 | --- | --- | --- | --- |
-| Domain | Plain JUnit | 20 | approximately 0.03 s |
+| Domain | Plain JUnit | 20 | approximately 0.04 s |
 | Application | Plain JUnit with fakes | 8 | approximately 0.01 s |
 | Web adapter | `@WebMvcTest` slice | 6 | 0.5 to 0.8 s for each class |
 | Connections | `@SpringBootTest` | 2 | approximately 1.8 s |

@@ -250,7 +250,8 @@ the converters and the filters.
 two controllers in one slice, so that one test class can examine the errors
 of all endpoints.
 
-The test pyramid has two new fast classes:
+The test pyramid has two new fast classes.  `UseCaseWiringTests` from lesson 4
+is in the table for comparison:
 
 | Test class | Type | Tests | Time |
 | --- | --- | --- | --- |
